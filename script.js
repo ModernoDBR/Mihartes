@@ -1781,68 +1781,9 @@ function setupVideoHoverPlay() {
 }
 
 // =================== ACOMPANHAMENTO DE PEDIDOS & CHAT INTERNO ===================
-const DEFAULT_CLIENT_ORDERS = {
-  1084: {
-    id: 1084,
-    customer: 'Juliana Mendonça',
-    artTitle: 'Retrato Personalizado • Golden Retriever "Simba"',
-    dimensions: '30 x 42 cm (A3)',
-    status: 'Em Produção (Pintura)',
-    statusCode: 'em_producao',
-    statusBadgeColor: '#D97706',
-    step: 3,
-    trackingCode: null,
-    total: 'R$ 515,00',
-    notes: 'Quadro em aquarela sobre papel Arches 300g com tons quentes.'
-  },
-  1080: {
-    id: 1080,
-    customer: 'Mariana Costa',
-    artTitle: 'Olhar Afetuoso • Retrato Felino',
-    dimensions: '21 x 30 cm (A4)',
-    status: 'Enviado • Em Trânsito',
-    statusCode: 'enviado',
-    statusBadgeColor: '#2563EB',
-    step: 4,
-    trackingCode: 'BR948271038AA',
-    total: 'R$ 410,00',
-    notes: 'Embalagem rígida protetora internacional.'
-  },
-  9675: {
-    id: 9675,
-    customer: 'Antonio',
-    artTitle: 'Jardim das Cerejeiras • Coleção Oriental + Janelas de Lisboa • Memórias de Portugal',
-    dimensions: '1x 30 x 40 cm, 1x 30 x 40 cm',
-    status: 'Aguardando PIX',
-    statusCode: 'aguardando_pix',
-    statusBadgeColor: '#7C3AED',
-    step: 2,
-    trackingCode: null,
-    total: 'R$ 420,00',
-    notes: 'Pedido realizado na sacola do site.'
-  }
-};
+const DEFAULT_CLIENT_ORDERS = {};
 
-const DEFAULT_MESSAGES_BY_ORDER = {
-  1084: [
-    { sender: 'cliente', text: 'Olá Milena! Acabei de enviar as fotos do Simba no formulário. Queria muito uma pintura dele.', time: '09:15' },
-    { sender: 'artista', text: 'Bom dia, Juliana! Que lindeza de Golden Retriever 🌸 Vi as fotos e a manchinha na orelha é um charme. Vou montar uma sugestão de paleta!', time: '09:20' },
-    { sender: 'cliente', text: 'Muito obrigada pelo carinho! Aguardo sua proposta!', time: '09:22' }
-  ],
-  1080: [
-    { sender: 'artista', text: 'Mariana, seu quadro Olhar Afetuoso foi embalado e postado nos Correios! Segue o rastreio: BR948271038AA.', time: '08 Nov 16:50' },
-    { sender: 'cliente', text: 'Recebi o código de rastreio! Muito obrigada pelo carinho e rapidez!', time: '08 Nov 17:10' }
-  ],
-  9675: [
-    { 
-      sender: 'artista', 
-      text: `Olá Antonio! Recebi seu pedido #9675 com muito carinho aqui no ateliê! 🌸\n\n💰 Valor do Pedido: R$ 420,00\n🔑 Chave Pix: ${DEFAULT_ATELIER_PIX_KEY}\n\nAssim que realizar a transferência, você pode nos avisar ou enviar o comprovante por aqui. Em breve confirmaremos o envio! ✨`, 
-      time: 'Agora' 
-    },
-    { sender: 'artista', text: 'oii', time: 'Agora' },
-    { sender: 'cliente', text: 'oii', time: 'Agora' }
-  ]
-};
+const DEFAULT_MESSAGES_BY_ORDER = {};
 
 // CANAL DE SINCRONIZAÇÃO EM TEMPO REAL ENTRE SITE E APP (LATÊNCIA ZERO)
 const chatSyncChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('mih_artes_chat_sync') : null;
