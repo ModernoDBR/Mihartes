@@ -1,48 +1,1032 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mih Artes</title>
-    <link rel="icon" type="image/png" href="profilepage.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="style.css">
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mih Artes • Ateliê por Milena Ribeiro | Obras Originais e Encomendas</title>
+  <meta name="description" content="Ateliê de aquarela e pinturas afetivas por Milena Ribeiro. Obras de arte originais, quadros exclusivos e pinturas personalizadas sob encomenda. Envio para todo o Brasil.">
+  
+  <!-- Favicon / Monograma -->
+  <link rel="icon" type="image/png" href="assets/logos/logo_monograma.png">
+  
+  <!-- Fontes Google (Lora, Cormorant Garamond, Instrument Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Estilos Principais -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="background"></div>
-    <main class="main-card">
-        <h2 class="title-card">
-            🌸Emoções em forma de arte🌸
-        </h2>
-       
-        <a class="red1" target="_blank" href="https://www.instagram.com/mih.a_rts/">
-            <h3 class="profiledesc2">@mih.a_rts</h3>
-            <img class="profilecard" src="foto2mih.jpg" alt="foto de perfil">
-            <h3 class="profiledesc">Artista</h3>
+
+  <!-- ================= TOP ANNOUNCEMENT BAR ================= -->
+  <div class="announcement-bar">
+    <div class="container announcement-content">
+      <span class="announcement-item"><i class="fa-solid fa-sparkles"></i> 🌸 Obras 100% Originais Feitas à Mão</span>
+      <span class="announcement-sep">•</span>
+      <span class="announcement-item"><i class="fa-solid fa-earth-americas"></i> Envio Seguro com Rastreio • Brasil & Internacional</span>
+      <span class="announcement-sep">•</span>
+      <span class="announcement-item"><i class="fa-brands fa-pix"></i> Pagamento Seguro via Pix</span>
+    </div>
+  </div>
+
+  <!-- Backdrop do Menu Lateral Clássico -->
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- ================= HEADER / NAVEGAÇÃO ================= -->
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <!-- Mobile / Tablet Menu Button -->
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Brand Logo -->
+      <a href="#inicio" class="site-logo">
+        <img src="assets/logos/logo_horizontal.png?v=2" alt="Mih Artes - Logotipo" class="logo-img logo-horizontal">
+        <img src="assets/logos/logo_monograma.png?v=2" alt="Mih Artes Monograma" class="logo-img logo-mobile">
+      </a>
+
+      <!-- Navigation Links & Drawer Lateral Clássico -->
+      <nav class="nav-menu" id="navMenu">
+        <!-- Cabeçalho do Drawer Lateral (Mobile & Tablet) -->
+        <div class="nav-drawer-header">
+          <div class="drawer-brand">
+            <img src="assets/logos/logo_monograma.png?v=2" alt="Mih Artes" class="drawer-brand-img">
+            <div class="drawer-brand-text">
+              <strong>Mih Artes</strong>
+              <small>Ateliê por Milena Soares</small>
+            </div>
+          </div>
+          <button class="nav-close-btn" id="navCloseBtn" aria-label="Fechar Menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link active"><i class="fa-solid fa-house nav-link-icon"></i> Início</a></li>
+          <li class="has-dropdown">
+            <a href="#obras" class="nav-link"><i class="fa-solid fa-palette nav-link-icon"></i> Pinturas <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
+            <ul class="dropdown-menu" id="headerCollectionsMenu">
+              <li><a href="#obras" onclick="filterCatalog('todas')">Ver Todas as Obras</a></li>
+              <li><a href="#obras" onclick="filterCatalog('col-japao')">Coleção Japão & Florais</a></li>
+              <li><a href="#obras" onclick="filterCatalog('col-portugal')">Coleção Portugal & Cenas</a></li>
+              <li><a href="#obras" onclick="filterCatalog('col-fauna')">Coleção Pets & Fauna</a></li>
+              <li><a href="#obras" onclick="filterCatalog('col-estudos')">Mini Telas Exclusivas</a></li>
+            </ul>
+          </li>
+          <li><a href="#encomendas" class="nav-link"><i class="fa-solid fa-paintbrush nav-link-icon"></i> Por Encomenda</a></li>
+          <li><a href="#bastidores" class="nav-link"><i class="fa-solid fa-film nav-link-icon"></i> Bastidores</a></li>
+          <li><a href="#sobre" class="nav-link"><i class="fa-solid fa-user-pen nav-link-icon"></i> Sobre a Artista</a></li>
+          <li><a href="#depoimentos" class="nav-link"><i class="fa-solid fa-heart nav-link-icon"></i> Depoimentos</a></li>
+          <li><a href="#contato" class="nav-link"><i class="fa-solid fa-envelope nav-link-icon"></i> Contato</a></li>
+        </ul>
+
+        <!-- Ações Rápidas no Menu Lateral (Mobile & Tablet) -->
+        <div class="mobile-nav-quick-actions">
+          <button type="button" class="mobile-menu-card track-card" id="drawerTrackOrderBtn" onclick="openTrackOrderModal(); closeNavDrawer();">
+            <i class="fa-solid fa-box-open" style="color: var(--rose-primary);"></i>
+            <div>
+              <strong>Meus Pedidos & Acompanhamento</strong>
+              <small id="drawerOrdersText">Acompanhar etapas de pintura e envio</small>
+            </div>
+            <span class="orders-badge drawer-badge" id="drawerOrdersBadge" style="display: none;">0</span>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </button>
+
+          <button type="button" class="mobile-menu-card cart-card" onclick="openCart(); closeNavDrawer();">
+            <i class="fa-solid fa-bag-shopping" style="color: #2F855A;"></i>
+            <div>
+              <strong>Sacola de Compras</strong>
+              <small>Ver obras selecionadas</small>
+            </div>
+            <span class="cart-badge drawer-badge" id="drawerCartBadge">0</span>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Header Actions (Right) -->
+      <div class="header-actions">
+        <!-- Meus Pedidos (visível apenas após confirmação de pedido: ícone da caixa + notificação) -->
+        <button class="action-btn orders-btn" id="trackOrderTrigger" onclick="openTrackOrderModal()" title="Meus Pedidos & Acompanhamento" aria-label="Meus Pedidos" style="display: none;">
+          <i class="fa-solid fa-box-open"></i>
+          <span class="orders-badge" id="myOrdersCountBadge" style="display: none;">0</span>
+        </button>
+
+        <!-- Search trigger -->
+        <button class="action-btn" id="searchTrigger" title="Buscar obras" aria-label="Buscar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <!-- Shopping Cart / Sacola -->
+        <button class="action-btn cart-btn" id="cartTrigger" title="Ver Sacola de Compras" aria-label="Sacola de Compras">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= SEARCH OVERLAY ================= -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-modal">
+      <div class="search-modal-header">
+        <h3><i class="fa-solid fa-magnifying-glass"></i> O que você está buscando?</h3>
+        <button class="close-btn" id="closeSearch" aria-label="Fechar busca">&times;</button>
+      </div>
+      <div class="search-input-wrapper">
+        <input type="text" id="searchInput" placeholder="Ex: Japão, Gato, Alce, Portugal, Aquarela, Mini tela..." autofocus>
+      </div>
+      <div class="search-suggestions">
+        <span>Sugestões:</span>
+        <button class="tag-btn" onclick="quickSearch('Japão')">Japão & Cerejeiras</button>
+        <button class="tag-btn" onclick="quickSearch('Portugal')">Portugal</button>
+        <button class="tag-btn" onclick="quickSearch('Gato')">Retratos Pet</button>
+        <button class="tag-btn" onclick="quickSearch('Alce')">Fauna</button>
+        <button class="tag-btn" onclick="quickSearch('Flor')">Florais</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-section" id="inicio">
+      <div class="hero-bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+      </div>
+      <div class="container hero-container-wrapper">
+        <!-- Logo Principal Centralizada e Maior -->
+        <div class="hero-brand-centered">
+          <img src="assets/logos/logo_principal.png" alt="Mih Artes • Ateliê por Milena Ribeiro" class="hero-logo-large">
+        </div>
+
+        <div class="hero-container">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="badge-dot"></span>
+              <span>Ateliê Autoral por Milena Ribeiro</span>
+            </div>
+            <h1 class="hero-title">
+              Esse é o começo de um sonho! <br>
+              <span class="hero-highlight">Emoções em forma de arte 🌸</span>
+            </h1>
+            <p class="hero-description">
+              Obras originais em aquarela e pinturas afetivas sob encomenda. Cada pincelada carrega delicadeza, sentimento e histórias transformadas em arte para acolher e iluminar seu lar.
+            </p>
+            <div class="hero-buttons">
+              <a href="#obras" class="btn btn-primary">
+                <span>Explorar Obras Disponíveis</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="#encomendas" class="btn btn-secondary">
+                <i class="fa-solid fa-palette"></i>
+                <span>Quero uma Encomenda</span>
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Feito à Mão com Alma</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-number">Global</span>
+                <span class="stat-label">Envio Nacional & Internacional</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-number">Exclusivo</span>
+                <span class="stat-label">Peças Autênticas e Únicas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-card-featured" id="heroFeaturedCard" onclick="openProductModal('cerejeira-oriental')" style="cursor: pointer;" title="Clique para ver detalhes da obra em destaque">
+              <div class="hero-image-wrapper">
+                <img src="assets/art/arte_japonesa.jpg" alt="Quadro Coleção Oriental - Jardim das Cerejeiras" class="hero-main-img" id="heroFeaturedImg">
+                <div class="hero-floating-tag">
+                  <i class="fa-solid fa-certificate"></i>
+                  <div>
+                    <strong>Obra Autêntica</strong>
+                    <small>Com Certificado Assinado</small>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-card-caption">
+                <div class="caption-info">
+                  <h4 id="heroFeaturedTitle">Quadro Coleção Oriental</h4>
+                  <p id="heroFeaturedDesc">Jardim das Cerejeiras • Aquarela Original (30x40 cm)</p>
+                </div>
+                <button class="caption-link" title="Ver detalhes da obra"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+              </div>
+            </div>
+            <div class="hero-subcard">
+              <img src="assets/logos/Flor de Cerejeira Mih Artes.png" alt="Flor de Cerejeira Aquarela" class="subcard-img">
+              <div class="subcard-text">
+                <span class="subcard-title">Pigmentos Finos & Papel Algodão 300g</span>
+                <span class="subcard-sub">Durabilidade de galeria e cores vivas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VALUE PROPOSITION BAR ================= -->
+    <section class="trust-bar">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-paintbrush"></i></div>
+          <div class="trust-info">
+            <h4>Obras 100% Autorais</h4>
+            <p>Pintadas à mão com pigmentos de altíssima qualidade</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-box-open"></i></div>
+          <div class="trust-info">
+            <h4>Embalagem Afetiva & Segura</h4>
+            <p>Proteção multicamadas, papel vegetal e mimo especial</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-earth-americas"></i></div>
+          <div class="trust-info">
+            <h4>Envio Internacional & Brasil</h4>
+            <p>Entrega segura e rastreada para todo o Brasil e exterior</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-regular fa-comments"></i></div>
+          <div class="trust-info">
+            <h4>Atendimento Personalizado</h4>
+            <p>Atendimento direto e acolhedor com a artista</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO DE ENCOMENDAS (DESTAQUE COMO JESSICA MIGUELI) ================= -->
+    <section class="commission-banner-section" id="encomendas">
+      <div class="container">
+        <div class="commission-wrapper">
+          <div class="commission-text-col">
+            <span class="section-subtitle">Exclusividade & Sentimento</span>
+            <h2 class="section-title">Pinturas por Encomenda</h2>
+            <p class="commission-lead">
+              Tem uma foto especial do seu animalzinho de estimação, uma lembrança marcante de uma viagem inesquecível ou quer presentear alguém que você ama com algo eterno?
+            </p>
+            <p class="commission-body">
+              Na <strong>Mih Artes</strong>, você transforma memórias em obras de arte personalizadas. Eu acompanho você em cada etapa: da escolha da foto de referência até a aprovação final da pintura antes do envio.
+            </p>
+
+            <div class="commission-steps">
+              <div class="step-card">
+                <span class="step-num">01</span>
+                <h5>Envie sua Ideia</h5>
+                <p>Envie fotos do seu pet, paisagem, flor ou ideia pelo site ou e-mail.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">02</span>
+                <h5>Defina Tamanho & Moldura</h5>
+                <p>Escolha o formato ideal para o espaço que você deseja decorar.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">03</span>
+                <h5>Criação & Aprovação</h5>
+                <p>Você acompanha o progresso e aprova cada detalhe da pintura.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">04</span>
+                <h5>Embalagem de Presente</h5>
+                <p>Receba em casa seu quadro pronto com todo carinho e proteção.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calculadora / Simulador Interativo de Encomenda -->
+          <div class="commission-calculator-col">
+            <div class="calc-card">
+              <div class="calc-header">
+                <div class="calc-badge"><i class="fa-solid fa-calculator"></i> Simulador Rápido</div>
+                <h3>Simule sua Encomenda</h3>
+                <p>Descubra o valor estimado e receba o orçamento detalhado:</p>
+              </div>
+
+              <form id="calcForm" class="calc-form" onsubmit="event.preventDefault(); submitCommission();">
+                <div class="form-group">
+                  <label for="themeSelect">1. Qual o tema da pintura?</label>
+                  <select id="themeSelect" onchange="updateCalcPrice()">
+                    <option value="Retrato de Pet (Cão/Gato/Ave)">Retrato de Pet (Cachorro, Gato ou Ave)</option>
+                    <option value="Paisagem / Memória de Viagem">Paisagem / Memória de Viagem (Cidades, Natureza)</option>
+                    <option value="Floral & Botânico Especial">Floral & Botânico Delicado</option>
+                    <option value="Retrato Afetivo de Pessoas">Retrato Afetivo de Pessoas</option>
+                    <option value="Outro Tema Personalizado">Outro Tema Personalizado</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="sizeSelect">2. Escolha o tamanho do quadro:</label>
+                  <select id="sizeSelect" onchange="updateCalcPrice()">
+                    <option value="15x21 cm (A5) - Mini Obra" data-price="250">15x21 cm (A5) — Mini Obra Delicada</option>
+                    <option value="21x30 cm (A4) - Tamanho Clássico" data-price="350" selected>21x30 cm (A4) — Tamanho Clássico (Mais Pedido)</option>
+                    <option value="30x40 cm (A3) - Grande Destaque" data-price="480">30x40 cm (A3) — Grande Destaque para Sala</option>
+                    <option value="40x50 cm - Formato Galeria" data-price="620">40x50 cm — Formato Galeria Sofisticado</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>3. Deseja com Moldura?</label>
+                  <div class="radio-options">
+                    <label class="radio-label">
+                      <input type="radio" name="frameOption" value="Sem Moldura (Pintura em Papel Algodão)" checked onchange="updateCalcPrice()">
+                      <span>Sem moldura (apenas a tela em papel 300g)</span>
+                    </label>
+                    <label class="radio-label">
+                      <input type="radio" name="frameOption" value="Com Moldura de Madeira Nobre e Vidro" onchange="updateCalcPrice()">
+                      <span>Com Moldura de Madeira & Vidro (+ R$ 95,00)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="clientName">Seu Nome *</label>
+                  <input type="text" id="clientName" required placeholder="Como podemos te chamar?">
+                </div>
+                <div class="form-row">
+                  <div class="form-group" style="flex: 1;">
+                    <label for="clientEmail">Seu E-mail *</label>
+                    <input type="email" id="clientEmail" required placeholder="seuemail@exemplo.com">
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label for="clientPhone">Telefone de Contato *</label>
+                    <input type="tel" id="clientPhone" required placeholder="(DDD) 99999-9999">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="clientCity">Cidade / País de Entrega *</label>
+                  <input type="text" id="clientCity" required placeholder="Ex: Goiânia/GO, Lisboa/PT, São Paulo/SP">
+                </div>
+                <div class="form-group">
+                  <label for="clientNotes">4. Conte a história ou ideia da pintura:</label>
+                  <textarea id="clientNotes" rows="3" placeholder="Descreva o significado, cores preferidas ou detalhes marcantes..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label>5. Fotos de Referência (opcional no simulador):</label>
+                  <div class="commission-file-drop" onclick="document.getElementById('commissionFileInput').click()" style="border: 2px dashed #D96F7B; background: #FFF9F8; border-radius: 8px; padding: 14px; text-align: center; cursor: pointer;">
+                    <i class="fa-solid fa-cloud-arrow-up" style="color: #D96F7B; font-size: 1.4rem; margin-bottom: 4px; display: block;"></i>
+                    <span style="font-size: 0.82rem; font-weight: 600; color: #49302F;">Anexar fotos do pet, paisagem ou referência</span>
+                    <small style="display: block; font-size: 0.72rem; color: #76806B;">JPG, PNG até 10MB</small>
+                    <input type="file" id="commissionFileInput" accept="image/*" multiple style="display: none;" onchange="previewCommissionFiles(event)">
+                  </div>
+                  <div id="commissionFilesPreview" style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;"></div>
+                </div>
+                <div class="commission-notice-box" style="background: #FDF2E5; border: 1px solid #EFE6DC; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.75rem; color: #49302F; line-height: 1.4;">
+                  <i class="fa-solid fa-circle-info" style="color: #D96F7B; margin-right: 4px;"></i>
+                  <strong>Sem compromisso imediato:</strong> O envio desta solicitação permite à Milena analisar as referências, verificar a agenda do ateliê e preparar uma proposta personalizada com o frete exato antes de qualquer pagamento.
+                </div>
+
+                <div class="calc-result-box">
+                  <div class="price-estimate">
+                    <span class="estimate-label">Investimento estimado:</span>
+                    <span class="estimate-val" id="calcPriceDisplay">R$ 350,00</span>
+                    <span class="estimate-installments" id="calcInstallmentsDisplay"><i class="fa-brands fa-pix"></i> Pagamento via Pix</span>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Solicitar Orçamento de Encomenda</span>
+                  </button>
+                  <small class="calc-guarantee"><i class="fa-solid fa-lock"></i> Contato direto com a artista. Sem compromisso inicial.</small>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO DE OBRAS DISPONÍVEIS (CATÁLOGO) ================= -->
+    <section class="catalog-section" id="obras">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Galeria de Pinturas</span>
+          <h2 class="section-title">Obras Disponíveis</h2>
+          <p class="section-desc">
+            Pinturas originais únicas, prontas para pronta-entrega ou envio imediato com certificado de autenticidade assinado por Milena Ribeiro.
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="catalog-filters" id="catalogFiltersBar">
+          <button class="filter-btn active" data-filter="todas" onclick="filterCatalog('todas')">Todas as Obras (<span id="countTodas">7</span>)</button>
+        </div>
+
+        <!-- Catalog Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Os cards de produtos serão renderizados e enriquecidos via JS com todos os detalhes e links -->
+        </div>
+
+        <!-- Callout Banner under Catalog -->
+        <div class="catalog-callout">
+          <div class="callout-content">
+            <div class="callout-icon"><i class="fa-solid fa-heart"></i></div>
+            <div class="callout-text">
+              <h3>Não encontrou a pintura com o tamanho ou tema que imaginava?</h3>
+              <p>Milena aceita encomendas personalizadas de fotos de família, bichinhos de estimação e lugares especiais.</p>
+            </div>
+          </div>
+          <a href="#encomendas" class="btn btn-secondary">Personalizar Meu Quadro</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO VÍDEOS & BASTIDORES ================= -->
+    <section class="behind-scenes-section" id="bastidores">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Processo & Amor em Cada Detalhe</span>
+          <h2 class="section-title">Bastidores do Ateliê</h2>
+          <p class="section-desc">
+            Acompanhe o nascimento de cada obra, desde as primeiras pinceladas até a embalagem de presente selada com carinho.
+          </p>
+        </div>
+
+        <div class="videos-grid">
+          <!-- Card Vídeo 1: Processo de Pintura -->
+          <div class="video-card tiktok-card">
+            <div class="video-wrapper">
+              <video src="assets/videos/demonstracao_pintura.mp4" muted loop playsinline preload="metadata" poster="assets/art/arte_japonesa.jpg"></video>
+              <div class="video-hover-badge"><i class="fa-solid fa-play"></i> Passe o mouse</div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag"><i class="fa-solid fa-palette"></i> Criação</span>
+              <h4>Processo de Pintura em Aquarela</h4>
+              <p>Camadas suaves de aquarela, pigmentos importados e o toque paciente da artista.</p>
+            </div>
+          </div>
+
+          <!-- Card Vídeo 2: Demonstração de Envio -->
+          <div class="video-card tiktok-card">
+            <div class="video-wrapper">
+              <video src="assets/videos/demonstracao_envio.mp4" muted loop playsinline preload="metadata"></video>
+              <div class="video-hover-badge"><i class="fa-solid fa-play"></i> Passe o mouse</div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag"><i class="fa-solid fa-box-open"></i> Embalagem</span>
+              <h4>Como seu Quadro é Embalado</h4>
+              <p>Segurança total contra quedas e umidade, com perfume suave e bilhete carinhoso.</p>
+            </div>
+          </div>
+
+          <!-- Card Vídeo 3: Review da Coleção Oriental -->
+          <div class="video-card tiktok-card">
+            <div class="video-wrapper">
+              <video src="assets/videos/review_arte_japonesa.mp4" muted loop playsinline preload="metadata" poster="assets/art/arte_japonesa1.jpg"></video>
+              <div class="video-hover-badge"><i class="fa-solid fa-play"></i> Passe o mouse</div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag"><i class="fa-solid fa-gem"></i> Review da Obra</span>
+              <h4>Detalhes & Texturas: Coleção Japão</h4>
+              <p>Veja de pertinho as nuances douradas, a profundidade das cores e a textura do papel algodão.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="instagram-feed-banner">
+          <div class="ig-banner-text">
+            <h4><i class="fa-brands fa-instagram"></i> Siga a Milena no Instagram</h4>
+            <p>Mais de dezenas de vídeos de processo, stories diários do ateliê e novos lançamentos em primeira mão no <strong>@mih.a_rts</strong></p>
+          </div>
+          <a href="https://www.instagram.com/mih.a_rts/" target="_blank" rel="noopener noreferrer" class="btn btn-instagram">
+            <i class="fa-brands fa-instagram"></i>
+            <span>Seguir @mih.a_rts</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO SOBRE A ARTISTA (INSPIRADA EM JESSICA MIGUELI) ================= -->
+    <section class="about-section" id="sobre">
+      <div class="container about-grid">
+        <div class="about-media-col">
+          <div class="about-image-card">
+            <img src="assets/artist/profilecard.jpg" alt="Milena Ribeiro - Mih Artes" class="about-img-main">
+            <div class="about-badge-experience">
+              <span class="exp-title">Ateliê Mih Artes</span>
+              <span class="exp-desc">Emoções em forma de arte</span>
+            </div>
+          </div>
+          <div class="about-signature-box">
+            <img src="assets/logos/logo_horizontal.png" alt="Assinatura Mih Artes" class="about-logo-sign">
+          </div>
+        </div>
+
+        <div class="about-text-col">
+          <span class="section-subtitle">Conheça Quem Pinta com a Alma</span>
+          <h2 class="section-title">Oi, sou Milena Ribeiro</h2>
+          
+          <div class="about-body">
+            <p class="about-lead">
+              "Desenhar e pintar sempre foram minha forma mais sincera de sentir o mundo. Criar algo que emocione e leve paz ao lar de alguém é o que move meu coração todos os dias."
+            </p>
+            <p>
+              A <strong>Mih Artes</strong> nasceu do desejo profundo de transformar sentimentos puros, memórias preciosas e a beleza das coisas simples em pinturas expressivas e cheias de vida. Cada tela carrega horas de dedicação minuciosa, camadas translúcidas de aquarela profissional e o carinho de quem realmente ama o que faz.
+            </p>
+            <p>
+              Sou apaixonada pela delicadeza das flores de cerejeira (sakura), pela nostalgia dos azulejos e vielas históricas de Portugal, pela conexão pura com nossos bichinhos de estimação e pela grandiosidade serena da fauna e da flora.
+            </p>
+            <p>
+              Hoje, meu ateliê em Goiás envia obras para todos os cantos do Brasil. Se você se conectou com alguma pintura pronta ou deseja que eu eternize uma memória sua em tela, ficarei imensamente honrada em fazer parte da sua história!
+            </p>
+          </div>
+
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <i class="fa-solid fa-seedling"></i>
+              <span>Pigmentos sustentáveis e papéis de alta durabilidade (livres de ácido)</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-heart-pulse"></i>
+              <span>Pintura afetiva com escuta atenta aos detalhes e histórias do cliente</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-award"></i>
+              <span>Obras exclusivas e acompanhadas de certificado de autenticidade</span>
+            </div>
+          </div>
+
+          <div class="about-actions">
+            <a href="#contato" class="btn btn-primary">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Entrar em Contato</span>
+            </a>
+            <a href="https://www.tiktok.com/@miharts01" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <i class="fa-brands fa-tiktok"></i>
+              <span>Ver no TikTok</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO QUADROS NA PAREDE / AMBIENTAÇÃO ================= -->
+    <section class="gallery-ambient-section">
+      <div class="container">
+        <div class="ambient-wrapper">
+          <div class="ambient-header">
+            <span class="section-subtitle">Harmonia & Decoração</span>
+            <h2 class="section-title">Como a Arte Transforma seu Espaço</h2>
+            <p>Uma parede com arte autoral carrega identidade, acolhimento e sofisticação.</p>
+          </div>
+          <div class="ambient-grid">
+            <div class="ambient-card">
+              <img src="assets/ambient/quadro_ambiente_japao.jpg" alt="Quadro Jardim das Cerejeiras em Sala Minimalista Contemporânea">
+              <div class="ambient-overlay">
+                <span>Quadro Jardim das Cerejeiras emoldurado</span>
+              </div>
+            </div>
+            <div class="ambient-card">
+              <img src="assets/ambient/quadro_ambiente_portugal.jpg" alt="Quadro Janelas de Lisboa sobre Sofá em Tons Neutros">
+              <div class="ambient-overlay">
+                <span>Quadro Janelas de Lisboa em parede neutra</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO DEPOIMENTOS ================= -->
+    <section class="testimonials-section" id="depoimentos">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Amor Compartilhado</span>
+          <h2 class="section-title">O que Dizem Quem Já Recebeu</h2>
+          <p class="section-desc">A emoção de abrir a encomenda e ter uma obra original da Mih Artes na parede.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              "Encomendei a pintura do meu gatinho que partiu e chorei quando a caixa chegou. A Milena conseguiu captar exatamente o brilho do olhar dele. A embalagem veio tão cheirosa e com um bilhete tão lindo. Trabalho impecável!"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+              <div>
+                <h5>Mariana S. Ribeiro</h5>
+                <small>São Paulo, SP • Encomenda Pet em Aquarela</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              "Comprei o quadro de Portugal e ele é ainda mais impressionante ao vivo do que nas fotos! As texturas, a delicadeza dos azulejos e o papel algodão têm uma qualidade surreal. Chegou super rápido e muito bem protegido."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+              <div>
+                <h5>Carlos Eduardo V.</h5>
+                <small>Curitiba, PR • Quadro Coleção Portugal</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              "A Milena é uma artista iluminada! O quadro de cerejeiras transformou a nossa sala de estar. Todo mundo que visita elogia. Já estou planejando a próxima encomenda de presente de casamento para minha irmã!"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+              <div>
+                <h5>Beatriz Guimarães</h5>
+                <small>Goiânia, GO • Pintura Flor de Cerejeira</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO FAQ (DÚVIDAS FREQUENTES) ================= -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Tire suas Dúvidas</span>
+          <h2 class="section-title">Perguntas Frequentes</h2>
+          <p class="section-desc">Tudo o que você precisa saber sobre compras, envios e encomendas sob medida.</p>
+        </div>
+
+        <div class="faq-accordion" id="faqAccordion">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Como funciona o envio? O quadro chega intacto?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Sim, 100% protegido! Nossas embalagens são reforçadas com placas rígidas, plástico bolha especial e papel vegetal protetor para que a pintura chegue impecável em qualquer cidade do Brasil e no exterior (envio internacional seguro), com código de rastreamento enviado diretamente para seu e-mail.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Os quadros já acompanham moldura?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Você pode escolher! As obras originais podem ser adquiridas somente no papel algodão premium (com margem para moldura) ou já com moldura de madeira nobre e vidro protetor pronta para pendurar. No simulador de encomenda ou na página de compra você escolhe sua preferência.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Como faço para encomendar uma pintura personalizada?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>É muito simples: basta clicar no botão de encomenda ou no nosso simulador de preços, preencher o tema e tamanho desejado, e nos enviar uma mensagem pelo formulário ou e-mail. Você envia a foto de referência, conversamos sobre os tons e expectativas, e você acompanha as etapas de pintura!</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Quais são as formas de pagamento aceitas?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Aceitamos pagamento à vista via Pix com confirmação imediata. Para encomendas personalizadas, o pagamento pode ser realizado em 50% de entrada no início da produção e 50% na aprovação final da obra antes do envio.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>A obra acompanha certificado de autenticidade?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Sim! Todas as obras originais da Mih Artes acompanham Certificado de Autenticidade numerado e assinado à mão pela artista Milena Ribeiro, garantindo que você possui uma peça de arte exclusiva.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO CONTATO ================= -->
+    <section class="contact-section" id="contato">
+      <div class="container contact-grid">
+        <div class="contact-info-col">
+          <span class="section-subtitle">Vamos Conversar?</span>
+          <h2 class="section-title">Entre em Contato</h2>
+          <p class="contact-desc">
+            Dúvidas sobre uma obra, cotação de frete, encomendas exclusivas ou parcerias? Fale diretamente comigo pelos canais oficiais:
+          </p>
+
+          <div class="contact-cards">
+            <a href="https://www.instagram.com/mih.a_rts/" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-card-icon ig-icon"><i class="fa-brands fa-instagram"></i></div>
+              <div class="contact-card-text">
+                <h5>Instagram Ateliê</h5>
+                <span>@mih.a_rts</span>
+                <small>Novidades, reels e processo criativo</small>
+              </div>
+            </a>
+
+            <a href="mailto:soaresribeiromillena91@gmail.com" class="contact-card">
+              <div class="contact-card-icon mail-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-card-text">
+                <h5>E-mail Direto</h5>
+                <span>soaresribeiromillena91@gmail.com</span>
+                <small>Para orçamentos, encomendas e dúvidas</small>
+              </div>
+            </a>
+
+            <a href="https://www.tiktok.com/@miharts01" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-card-icon tt-icon"><i class="fa-brands fa-tiktok"></i></div>
+              <div class="contact-card-text">
+                <h5>TikTok</h5>
+                <span>@miharts01</span>
+                <small>Vídeos dinâmicos e técnicas de pintura</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-col">
+          <div class="form-wrapper">
+            <h3>Envie uma Mensagem</h3>
+            <p>Preencha os campos abaixo que responderemos rapidinho:</p>
+            <form id="contactForm" onsubmit="event.preventDefault(); submitContactForm();">
+              <div class="form-group">
+                <label for="contactName">Seu Nome Completo *</label>
+                <input type="text" id="contactName" required placeholder="Como podemos te chamar?">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactPhone">Telefone de Contato *</label>
+                  <input type="tel" id="contactPhone" required placeholder="(DDD) 99999-9999">
+                </div>
+                <div class="form-group">
+                  <label for="contactCity">Sua Cidade / Estado</label>
+                  <input type="text" id="contactCity" placeholder="Ex: Goiânia - GO">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Como posso te ajudar? *</label>
+                <textarea id="contactMessage" rows="4" required placeholder="Conte-me sobre o quadro que você deseja ou sua dúvida..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Enviar Mensagem para Milena</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO ÁREA DO CLIENTE / MEUS PEDIDOS (visível apenas após confirmação de pedido) ================= -->
+    <section class="client-orders-section" id="pedidos" style="display: none;">
+      <div class="container">
+        <div class="client-orders-card">
+          <div class="coc-left">
+            <div class="coc-icon">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+            <div>
+              <span class="coc-tag">Área do Cliente • Ateliê Mih Artes</span>
+              <h3 class="coc-title">Acompanhe Seus Pedidos & Fale com a Artista</h3>
+              <p class="coc-desc">Acompanhe em tempo real o status de produção das suas aquarelas, prazos de envio, rastreio dos Correios e converse diretamente com a Milena pelo chat exclusivo.</p>
+            </div>
+          </div>
+          <div class="coc-right">
+            <button class="btn btn-primary btn-lg" onclick="openTrackOrderModal()" id="btnOpenClientOrders" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 25px; font-weight: 600;">
+              <i class="fa-solid fa-box-open"></i> Visualizar Meus Pedidos
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="#inicio" title="Mih Artes - Início" class="footer-brand-link">
+          <img src="assets/logos/logo_principal.png" alt="Mih Artes • Ateliê por Milena Ribeiro" class="footer-logo">
         </a>
+        <p class="footer-slogan">
+          🌸 Emoções em forma de arte. Aquarelas originais e encomendas personalizadas que contam histórias e acolhem lares em todo o Brasil.
+        </p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/mih.a_rts/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@miharts01" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="mailto:soaresribeiromillena91@gmail.com" title="E-mail"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
 
-        <div class="aviso-encomendas">
-            <i class="fa-solid fa-circle-info"></i>
-            <span>Encomendas aceitas exclusivamente via Instagram e E-mail</span>
+      <div class="footer-col">
+        <h4 class="footer-title">Navegação Rápida</h4>
+        <ul class="footer-links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#obras">Obras Disponíveis</a></li>
+          <li><a href="#encomendas">Pinturas por Encomenda</a></li>
+          <li><a href="#bastidores">Bastidores do Ateliê</a></li>
+          <li><a href="#sobre">Sobre a Artista</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#faq">Dúvidas Frequentes</a></li>
+          <li id="footerTrackOrderItem" style="display: none;"><a href="javascript:void(0)" onclick="openTrackOrderModal()"><i class="fa-solid fa-box-open"></i> Meus Pedidos & Acompanhamento</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" id="footerCollectionsCol">
+        <h4 class="footer-title">Coleções Principais</h4>
+        <ul class="footer-links" id="footerCollectionsList">
+          <li><a href="#obras" onclick="filterCatalog('todas')">Ver Todas as Obras</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title">Segurança & Pagamentos</h4>
+        <p class="footer-safe-text"><i class="fa-solid fa-shield-halved"></i> Compra 100% segura e direta com o ateliê.</p>
+        <div class="payment-methods">
+          <span class="pay-tag"><i class="fa-brands fa-pix"></i> Pagamento Seguro via Pix</span>
+        </div>
+        <div class="shipping-partners">
+          <small><i class="fa-solid fa-earth-americas"></i> Envios para todo o Brasil e Internacional com rastreio</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 Mih Artes • Artista Milena Soares Ribeiro. Todos os direitos reservados.</p>
+        <p class="credits">Desenvolvido com carinho para Mih Artes por Antonio Andrade.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SLIDE-OVER CART / SACOLA ================= -->
+  <div class="cart-drawer-overlay" id="cartOverlay">
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="cart-header">
+        <div class="cart-title-wrap">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <h3>Sua Sacola de Arte</h3>
+        </div>
+        <button class="close-btn" id="closeCart" aria-label="Fechar Sacola">&times;</button>
+      </div>
+
+      <div id="cartMyOrdersCallout" style="display: none; background: #FDF9F6; border-bottom: 1px solid #EFE6DC; padding: 9px 16px; align-items: center; justify-content: space-between; font-size: 0.78rem;">
+        <span style="color: #76806B;"><i class="fa-solid fa-box-open" style="color: #D96F7B; margin-right: 5px;"></i> Já realizou um pedido?</span>
+        <a href="javascript:void(0)" onclick="closeCart(); openTrackOrderModal();" style="color: #D96F7B; font-weight: 700; text-decoration: underline;">Visualizar Meus Pedidos</a>
+      </div>
+
+      <div class="cart-body" id="cartBody">
+        <!-- Itens do carrinho renderizados dinamicamente -->
+      </div>
+
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-summary">
+          <div class="summary-line">
+            <span>Total da Obra:</span>
+            <span id="cartSubtotal">R$ 0,00</span>
+          </div>
+          <div class="summary-line discount-line">
+            <span>Pagamento no Pix:</span>
+            <span id="cartPixTotal">R$ 0,00</span>
+          </div>
         </div>
 
-        <div class="grid-section">
-            <div id="instagram" class="grid-item">
-                <i class="fa-brands fa-instagram"></i><h5 class="grid-name">Instagram</h5>
-            </div>
-            <div id="email" class="grid-item">
-                <i class="fa-solid fa-envelope"></i><h5 class="grid-name">Email</h5>
-            </div>
-            <div id="tiktok" class="grid-item">
-                <i class="fa-brands fa-tiktok"></i><h5 class="grid-name">Tiktok</h5>
-            </div>
+        <button class="btn btn-primary btn-block checkout-btn" onclick="openOrderModal()">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>Finalizar Pedido</span>
+        </button>
+        <button class="btn btn-text btn-block" onclick="clearCart()">Esvaziar Sacola</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= QUICK VIEW PRODUCT MODAL ================= -->
+  <div class="product-modal-overlay" id="productModalOverlay">
+    <div class="product-modal" id="productModal">
+      <button class="close-btn product-close-btn" id="closeProductModal">&times;</button>
+      <div class="modal-content-grid" id="productModalContent">
+        <!-- Injetado dinamicamente via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ORDER / CHECKOUT MODAL ================= -->
+  <div class="order-modal-overlay" id="orderModalOverlay">
+    <div class="order-modal" id="orderModal">
+      <button class="close-btn order-close-btn" id="closeOrderModal">&times;</button>
+      <div class="order-modal-header">
+        <i class="fa-solid fa-bag-shopping" style="color: var(--rose-deep); font-size: 1.5rem;"></i>
+        <h3>Finalizar Pedido • Mih Artes</h3>
+        <p>Preencha seus dados para receber as informações de pagamento e envio:</p>
+      </div>
+      <form id="orderForm" onsubmit="event.preventDefault(); submitOrder();">
+        <div class="form-group checkout-form-group">
+          <label for="orderName"><i class="fa-regular fa-user" style="color: var(--rose-primary); margin-right: 5px;"></i> Seu Nome Completo *</label>
+          <div class="input-with-icon">
+            <i class="fa-regular fa-user input-icon"></i>
+            <input type="text" id="orderName" required placeholder="Como podemos te chamar?">
+          </div>
         </div>
-    </main>
-    <br><br><br>
-    <script src="script.js"></script>
+        <div class="form-row checkout-form-row">
+          <div class="form-group checkout-form-group">
+            <label for="orderEmail"><i class="fa-regular fa-envelope" style="color: var(--rose-primary); margin-right: 5px;"></i> Seu E-mail *</label>
+            <div class="input-with-icon">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input type="email" id="orderEmail" required placeholder="seuemail@exemplo.com">
+            </div>
+          </div>
+          <div class="form-group checkout-form-group">
+            <label for="orderPhone"><i class="fa-solid fa-phone" style="color: var(--rose-primary); margin-right: 5px;"></i> Telefone de Contato *</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-phone input-icon"></i>
+              <input type="tel" id="orderPhone" required placeholder="(DDD) 99999-9999">
+            </div>
+          </div>
+        </div>
+        <div class="form-group checkout-form-group">
+          <label for="orderAddress"><i class="fa-solid fa-location-dot" style="color: var(--rose-primary); margin-right: 5px;"></i> Endereço de Entrega (com CEP, Cidade e UF) *</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-location-dot input-icon"></i>
+            <input type="text" id="orderAddress" required placeholder="Rua, número, bairro, cidade - UF, CEP, País">
+          </div>
+        </div>
+        <div class="form-group checkout-form-group">
+          <label for="orderPayment"><i class="fa-solid fa-credit-card" style="color: var(--rose-primary); margin-right: 5px;"></i> Forma de Pagamento</label>
+          <div class="input-with-icon">
+            <i class="fa-brands fa-pix input-icon" style="color: #32BCAD;"></i>
+            <select id="orderPayment">
+              <option value="Pix">Pix (Chave e QR Code gerados imediatamente)</option>
+            </select>
+          </div>
+        </div>
+        <div class="order-summary-box" id="orderSummaryBox"></div>
+        <button type="submit" class="btn btn-primary btn-block checkout-submit-btn">
+          <i class="fa-solid fa-check"></i>
+          <span>Confirmar Pedido de Compra</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MEUS PEDIDOS & ACOMPANHAMENTO ================= -->
+  <div class="order-modal-overlay" id="trackOrderOverlay" onclick="closeTrackOrderModal(event)">
+    <div class="order-modal" style="max-width: 620px;" onclick="event.stopPropagation()">
+      <button class="close-btn order-close-btn" onclick="closeTrackOrderModal()">&times;</button>
+      <div class="order-modal-header" style="text-align: left; border-bottom: 1px solid var(--border-light); padding-bottom: 12px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 44px; height: 44px; border-radius: 12px; background: #FDEEF0; color: #D96F7B; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+            <div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.3rem; color: #3B2726; margin: 0;">Meus Pedidos & Atendimento</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Acompanhe o andamento das suas pinturas e converse diretamente com a Milena</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="trackOrderResult" style="margin-top: 8px;"></div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts & Backend Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
