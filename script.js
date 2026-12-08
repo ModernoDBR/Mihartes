@@ -670,7 +670,6 @@ function updateCategoryCounters() {
 }
 
 // =================== QUICK VIEW MODAL (DETALHES DA OBRA) ===================
-let activeModalFrameOption = 'Sem Moldura (Papel 300g)';
 let activeModalProduct = null;
 
 function openProductModal(productId) {
@@ -689,7 +688,6 @@ function openProductModal(productId) {
   if (!product) return;
 
   activeModalProduct = product;
-  activeModalFrameOption = 'Sem Moldura (Papel 300g)';
 
   const modalOverlay = document.getElementById('productModalOverlay');
   const modalContent = document.getElementById('productModalContent');
@@ -746,18 +744,6 @@ function openProductModal(productId) {
         <i class="fa-solid fa-paintbrush"></i> <strong>Técnica:</strong> ${product.technique}
       </p>
 
-      <div class="modal-frame-selector">
-        <h5>Escolha o Acabamento:</h5>
-        <div class="frame-options-pills">
-          <button class="frame-pill active" onclick="selectModalFrame('sem', 0, this)">
-            Sem Moldura (Apenas a Tela)
-          </button>
-          <button class="frame-pill" onclick="selectModalFrame('com', 95, this)">
-            Com Moldura & Vidro (+ R$ 95,00)
-          </button>
-        </div>
-      </div>
-
       <div class="modal-price-box">
         <div style="display: flex; align-items: baseline; justify-content: space-between;">
           <span style="font-family: var(--font-serif); font-size: 2rem; font-weight: 700; color: var(--rose-deep);" id="modalPriceVal">
@@ -775,7 +761,7 @@ function openProductModal(productId) {
             <i class="fa-solid fa-bag-shopping"></i>
             <span>Comprar Esta Obra</span>
           </button>
-          <button class="btn btn-secondary" onclick="addToCart('${product.id}', activeModalFrameOption)" title="Adicionar à Sacola">
+          <button class="btn btn-secondary" onclick="addToCart('${product.id}')" title="Adicionar à Sacola">
             <i class="fa-solid fa-plus"></i> Adicionar à Sacola
           </button>
         ` : `
@@ -798,7 +784,7 @@ function openProductModal(productId) {
 }
 
 function buyModalProduct(productId) {
-  addToCart(productId, activeModalFrameOption);
+  addToCart(productId);
   closeProductModal();
 }
 
@@ -816,21 +802,6 @@ function switchModalMedia(type, src, btn) {
   }
 }
 
-function selectModalFrame(type, extraPrice, btn) {
-  document.querySelectorAll('.frame-pill').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-
-  if (!activeModalProduct) return;
-
-  const finalPrice = activeModalProduct.price + extraPrice;
-  activeModalFrameOption = type === 'com' ? 'Com Moldura de Madeira e Vidro' : 'Sem Moldura (Papel 300g)';
-
-  const formatted = finalPrice.toFixed(2).replace('.', ',');
-
-  document.getElementById('modalPriceVal').textContent = `R$ ${formatted}`;
-  document.getElementById('modalPixVal').innerHTML = `<i class="fa-brands fa-pix"></i> Pagamento via Pix`;
-}
-
 function closeProductModal() {
   const modalOverlay = document.getElementById('productModalOverlay');
   if (modalOverlay) {
@@ -841,17 +812,10 @@ function closeProductModal() {
 
 function updateCalcPrice() {
   const sizeSelect = document.getElementById('sizeSelect');
-  const frameRadios = document.getElementsByName('frameOption');
   if (!sizeSelect) return;
 
   const selectedOption = sizeSelect.options[sizeSelect.selectedIndex];
-  let basePrice = parseFloat(selectedOption.getAttribute('data-price')) || 350;
-
-  for (const radio of frameRadios) {
-    if (radio.checked && radio.value.includes('Com Moldura')) {
-      basePrice += 95.00;
-    }
-  }
+  const basePrice = parseFloat(selectedOption.getAttribute('data-price')) || 350;
 
   const formatted = basePrice.toFixed(2).replace('.', ',');
   const priceDisplay = document.getElementById('calcPriceDisplay');
@@ -898,11 +862,6 @@ async function submitCommission() {
   const theme = document.getElementById('themeSelect').value;
   const sizeSelect = document.getElementById('sizeSelect');
   const size = sizeSelect.options[sizeSelect.selectedIndex].text;
-  const frameRadios = document.getElementsByName('frameOption');
-  let frame = 'Sem Moldura';
-  for (const r of frameRadios) {
-    if (r.checked) frame = r.value;
-  }
   const notes = document.getElementById('clientNotes').value.trim();
   const price = document.getElementById('calcPriceDisplay').textContent;
 
@@ -925,13 +884,13 @@ async function submitCommission() {
     customer_city: city || 'A combinar',
     customer_state: 'BR',
     customer_country: 'Brasil',
-    customer_address: `Cidade: ${city || 'A combinar'} • Especificações: ${size}, ${frame}`,
+    customer_address: `Cidade: ${city || 'A combinar'} • Formato: ${size}`,
     date_label: dateLabel,
     status: 'aguardando_orcamento',
     status_label: 'Aguardando Orçamento',
     status_class: 'st-orcamento',
     dimensions: size,
-    description: `Tema: ${theme}. Formato: ${size}. Moldura: ${frame}. Observações: "${notes || 'Nenhuma'}".`,
+    description: `Tema: ${theme}. Formato: ${size}. Observações: "${notes || 'Nenhuma'}".`,
     ref_images: ['assets/art/arte_alce.jpg'],
     items: [],
     price_art: numericPrice,
@@ -1038,24 +997,20 @@ function closeCommissionSuccessModal(e) {
 }
 
 // =================== SACOLA DE COMPRAS (CART SYSTEM) ===================
-function addToCart(productId, frame = 'Sem Moldura (Original)') {
+function addToCart(productId) {
   const product = PRODUCTS.find(p => String(p.id) === String(productId));
   if (!product) return;
 
-  const isFramed = frame.includes('Com Moldura');
-  const finalPrice = product.price + (isFramed ? 95 : 0);
-
-  const existingItem = cart.find(item => item.id === productId && item.frame === frame);
+  const existingItem = cart.find(item => String(item.id) === String(productId));
   if (existingItem) {
     existingItem.qty += 1;
   } else {
     cart.push({
       id: product.id,
       title: product.title,
-      price: finalPrice,
+      price: product.price,
       dimensions: product.dimensions,
       image: product.images[0],
-      frame: frame,
       qty: 1
     });
   }
@@ -1136,7 +1091,7 @@ function updateCartUI() {
         <img src="${item.image}" alt="${item.title}" class="cart-item-thumb">
         <div class="cart-item-info">
           <h4 class="cart-item-title">${item.title}</h4>
-          <p class="cart-item-variant">${item.dimensions} • ${item.frame}</p>
+          <p class="cart-item-variant">${item.dimensions}</p>
           <div class="cart-item-price-row">
             <span class="cart-item-price">R$ ${formattedItemTotal}</span>
             <div class="cart-qty-control">
@@ -1181,7 +1136,7 @@ function openOrderModal() {
     subtotal += total;
     return `
       <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.86rem;">
-        <span>${item.qty}x ${item.title} (${item.frame})</span>
+        <span>${item.qty}x ${item.title}</span>
         <strong>R$ ${total.toFixed(2).replace('.', ',')}</strong>
       </div>
     `;
@@ -1297,7 +1252,7 @@ async function submitOrder() {
 
     const dateLabel = 'Hoje, ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     const refImages = cart.map(i => (i.image && i.image.startsWith('../')) ? i.image.substring(3) : (i.image || 'assets/art/arte_japonesa.jpg'));
-    const description = `Pedido realizado na sacola do site (${totalItemsCount} unidade${totalItemsCount > 1 ? 's' : ''}): ${cart.map(i => `${i.qty}x "${i.title}" [${i.frame}]`).join(', ')}.`;
+    const description = `Pedido realizado na sacola do site (${totalItemsCount} unidade${totalItemsCount > 1 ? 's' : ''}): ${cart.map(i => `${i.qty}x "${i.title}"`).join(', ')}.`;
     const dimensions = cart.map(i => `${i.qty}x ${i.dimensions || '30x40cm'}`).join(', ');
     const notes = `Forma de pagamento escolhida: ${payment}. Endereço de entrega: ${address}`;
 
