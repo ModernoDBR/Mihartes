@@ -871,7 +871,7 @@ async function submitCommission() {
 
   const initialMsgs = [
     { sender: 'cliente', text: `Olá Milena! Enviei o formulário de encomenda para "${theme}". Seguem as preferências!`, time: 'Agora' },
-    { sender: 'artista', text: `Olá ${name}! Que projeto lindo! Já recebi seus dados e logo te envio a sugestão de paleta e orçamento. 🌸`, time: 'Agora' }
+    { sender: 'artista', text: `Olá ${name}! Recebi sua solicitação de encomenda com muito carinho aqui no ateliê! 🌸\n\n🔑 Chave Pix: {{PIX_KEY}}\n\n⚠️ Antes de qualquer pagamento, vamos combinar por aqui todos os detalhes, o frete pelos Correios e o valor inteiro do seu pedido! ✨`, time: 'Agora' }
   ];
 
   const dbPayload = {
@@ -951,7 +951,11 @@ async function submitCommission() {
   orders.unshift(newOrder);
   localStorage.setItem('mih_artes_orders', JSON.stringify(orders));
 
-  saveStoredMessages(orderId, initialMsgs);
+  const offlineMsgs = initialMsgs.map(m => ({
+    ...m,
+    text: String(m.text || '').replace(/\{\{PIX_KEY\}\}/g, getAtelierPixKey())
+  }));
+  saveStoredMessages(orderId, offlineMsgs);
 
   showToast('🌸 Solicitação enviada! Milena recebeu seu pedido no aplicativo.');
 
@@ -969,7 +973,7 @@ async function submitCommission() {
         <div style="background: #FDF2E5; border-radius: 12px; padding: 14px; text-align: left; font-size: 0.85rem; color: #49302F; margin-bottom: 20px;">
           <div style="margin-bottom: 6px;"><strong>Investimento Estimado:</strong> ${price}</div>
           <div style="margin-bottom: 6px;"><strong>Local de Entrega:</strong> ${city || 'A combinar'}</div>
-          <div><strong>Próximo Passo:</strong> Milena analisará os detalhes e enviará a proposta com frete e paleta de cores diretamente no sistema interno do ateliê e por e-mail (${email || 'cadastrado'}).</div>
+          <div><strong>Próximo Passo:</strong> Milena analisará os detalhes e entrará em contato para combinar todos os detalhes, o frete pelos Correios e o valor final diretamente no chat antes de qualquer pagamento.</div>
         </div>
         <button class="btn btn-primary btn-block" onclick="document.getElementById('commissionSuccessOverlay').remove()">
           <span>Compreendido, muito obrigado! ✨</span>
@@ -1109,7 +1113,7 @@ function updateCartUI() {
   }).join('');
 
   if (cartSubtotal) cartSubtotal.textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
-  if (cartPixTotal) cartPixTotal.textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+  if (cartPixTotal) cartPixTotal.textContent = 'Combinado no chat';
 }
 
 function openCart() {
@@ -1150,11 +1154,15 @@ function openOrderModal() {
       </div>
       ${itemsList}
       <div style="border-top: 1px dashed #E5D5C9; margin-top: 10px; padding-top: 10px; display: flex; justify-content: space-between; align-items: center;">
-        <span style="font-weight: 600; color: #3B2726; font-size: 0.92rem;">Total do Pedido:</span>
+        <span style="font-weight: 600; color: #3B2726; font-size: 0.92rem;">Subtotal da(s) Obra(s):</span>
         <span style="font-size: 1.25rem; font-weight: 800; color: var(--rose-deep);">R$ ${subtotal.toFixed(2).replace('.', ',')}</span>
       </div>
-      <small style="color: #2F855A; font-weight: 600; display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.78rem;">
-        <i class="fa-brands fa-pix" style="color: #32BCAD; font-size: 0.95rem;"></i> Pagamento instantâneo via Pix com confirmação direta no ateliê
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 0.84rem; color: #8A5A2B;">
+        <span><i class="fa-solid fa-box" style="margin-right: 4px;"></i> Frete (Correios):</span>
+        <strong>A combinar com a Milena no chat</strong>
+      </div>
+      <small style="color: #2F855A; font-weight: 600; display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.78rem;">
+        <i class="fa-brands fa-pix" style="color: #32BCAD; font-size: 0.95rem;"></i> A Chave Pix aparece no chat inicial para fecharmos o valor inteiro (obra + frete)
       </small>
     </div>
   `;
@@ -1263,7 +1271,7 @@ async function submitOrder() {
       { sender: 'cliente', text: `Olá Milena! Acabei de realizar o pedido #{{ORDER_ID}} de ${titles} pelo site.`, time_label: 'Agora' },
       {
         sender: 'artista',
-        text: `Olá ${name || 'Cliente'}! Recebi seu pedido #{{ORDER_ID}} com muito carinho aqui no ateliê! 🌸\n\n💰 Valor do Pedido: ${formattedSubtotal}\n🔑 Chave Pix: {{PIX_KEY}}\n\nAssim que realizar a transferência, você pode nos avisar ou enviar o comprovante por aqui. Em breve confirmaremos o envio! ✨`,
+        text: `Olá ${name || 'Cliente'}! Recebi seu pedido #{{ORDER_ID}} com muito carinho aqui no ateliê! 🌸\n\n🎨 Valor da(s) Obra(s): ${formattedSubtotal}\n📦 Frete (Correios): A combinar diretamente com a Milena aqui no chat\n\n⚠️ Aviso importante: antes de fazer a transferência, vamos combinar por aqui o frete pelos Correios para fechar o valor inteiro do seu pedido (obra + frete)!\n\n🔑 Chave Pix: {{PIX_KEY}}\n\nEm breve eu te respondo por aqui com o valor total combinado. ✨`,
         time_label: 'Agora'
       }
     ];
@@ -1353,7 +1361,7 @@ async function submitOrder() {
       { sender: 'cliente', text: `Olá Milena! Acabei de realizar o pedido #${orderId} de ${titles} pelo site.`, time: 'Agora' },
       {
         sender: 'artista',
-        text: `Olá ${name || 'Cliente'}! Recebi seu pedido #${orderId} com muito carinho aqui no ateliê! 🌸\n\n💰 Valor do Pedido: ${formattedSubtotal}\n🔑 Chave Pix: ${activePixKey}\n\nAssim que realizar a transferência, você pode nos avisar ou enviar o comprovante por aqui. Em breve confirmaremos o envio! ✨`,
+        text: `Olá ${name || 'Cliente'}! Recebi seu pedido #${orderId} com muito carinho aqui no ateliê! 🌸\n\n🎨 Valor da(s) Obra(s): ${formattedSubtotal}\n📦 Frete (Correios): A combinar diretamente com a Milena aqui no chat\n\n⚠️ Aviso importante: antes de fazer a transferência, vamos combinar por aqui o frete pelos Correios para fechar o valor inteiro do seu pedido (obra + frete)!\n\n🔑 Chave Pix: ${activePixKey}\n\nEm breve eu te respondo por aqui com o valor total combinado. ✨`,
         time: 'Agora'
       }
     ];
@@ -1802,7 +1810,7 @@ function getStoredMessages(orderId) {
         modified = true;
         return {
           ...m,
-          text: `${greeting}\n\n💰 Valor do Pedido: ${valorDisplay}\n🔑 Chave Pix: ${activePixKey}\n\nAssim que realizar a transferência, você pode nos avisar ou enviar o comprovante por aqui. Em breve confirmaremos o envio! ✨`
+          text: `${greeting}\n\n🎨 Valor da(s) Obra(s): ${valorDisplay}\n📦 Frete (Correios): A combinar diretamente com a Milena aqui no chat\n\n⚠️ Aviso importante: antes de fazer a transferência, vamos combinar por aqui o frete pelos Correios para fechar o valor inteiro do seu pedido (obra + frete)!\n\n🔑 Chave Pix: ${activePixKey}\n\nEm breve eu te respondo por aqui com o valor total combinado. ✨`
         };
       } else {
         const syncedText = m.text.replace(/(🔑?\s*Chave Pix:\s*)([^\n]+)/g, `$1${activePixKey}`);

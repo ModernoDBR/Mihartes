@@ -645,7 +645,7 @@ h1, h2, h3, h4, .font-serif {
   align-items: flex-start;
   gap: 11px;
   max-width: 580px;
-  margin-bottom: 26px;
+  margin-bottom: 12px;
   padding: 12px 16px;
   border-radius: 14px;
   background: rgba(253, 238, 240, 0.85);
@@ -655,6 +655,18 @@ h1, h2, h3, h4, .font-serif {
   font-size: 0.9rem;
   line-height: 1.5;
   box-shadow: 0 4px 14px rgba(59, 39, 38, 0.04);
+}
+
+.hero-style-notice.hero-shipping-notice {
+  margin-bottom: 26px;
+  background: rgba(253, 245, 236, 0.92);
+  border-color: rgba(212, 163, 115, 0.35);
+  border-left-color: #B47B48;
+}
+
+.hero-style-notice.hero-shipping-notice i,
+.hero-style-notice.hero-shipping-notice strong {
+  color: #945B2A;
 }
 
 .hero-style-notice i {
@@ -1596,8 +1608,9 @@ h1, h2, h3, h4, .font-serif {
 
 .about-img-main {
   width: 100%;
-  aspect-ratio: 4 / 4.8;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: center 20%;
   transition: transform 0.6s ease;
 }
 
