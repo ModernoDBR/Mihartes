@@ -1,6 +1,6 @@
 /**
  * MIH ARTES • ATELIÊ POR MILENA RIBEIRO
- * Interatividades, Catálogo, Simulador de Encomenda, Sacola & Checkout Direto
+ * Interatividades, Catálogo, Sacola & Checkout Direto com Supabase
  */
 
 // =================== BANCO DE DADOS DE OBRAS REAIS ===================
@@ -68,16 +68,16 @@ const DEFAULT_PRODUCTS = [
     categoryName: 'Retratos Pet & Afeto',
     price: 320.00,
     dimensions: '21 x 30 cm (A4)',
-    technique: 'Aquarela realista de alto detalhe sobre papel Arches 300g',
+    technique: 'Aquarela afetiva de alto detalhe sobre papel Arches 300g',
     images: [
       'assets/art/arte_gato.jpg',
       'assets/art/arte_gato2.jpg'
     ],
     image: 'assets/art/arte_gato.jpg',
     video: 'assets/videos/demonstracao.mp4',
-    badge: 'Pronta Entrega ou Sob Medida',
+    badge: 'Obra Original Disponível',
     status: 'Disponível',
-    description: 'A pureza e o carinho do olhar felino. Pintado com máxima precisão em cada fio de pelo e luz na íris. Você também pode encomendar um retrato exclusivo como este do seu próprio bichinho de estimação!'
+    description: 'A pureza e o carinho do olhar felino. Pintado com delicadeza em cada fio de pelo e luz na íris para acolher quem ama animais.'
   },
   {
     id: 'tartaruga-marinha',
@@ -560,7 +560,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setupEventListeners();
   setupHeaderScroll();
   updateCategoryCounters();
-  updateCalcPrice();
 
   // Conectar com Supabase em tempo real
   syncAtelierFromSupabase();
@@ -582,8 +581,8 @@ function renderCatalog(items) {
       <div style="grid-column: 1/-1; text-align: center; padding: 50px 20px; color: var(--text-muted);">
         <i class="fa-solid fa-paintbrush" style="font-size: 2.5rem; color: var(--rose-soft); margin-bottom: 12px; display: block;"></i>
         <h4 style="font-size: 1.2rem; margin-bottom: 6px;">Nenhuma obra encontrada nesta categoria</h4>
-        <p style="font-size: 0.9rem;">Deseja encomendar um quadro personalizado com o tema que você sonha?</p>
-        <a href="#encomendas" class="btn btn-secondary" style="margin-top: 16px;">Solicitar Encomenda Exclusiva</a>
+        <p style="font-size: 0.9rem;">Explore todas as obras originais disponíveis na nossa galeria.</p>
+        <button type="button" class="btn btn-secondary" onclick="filterCatalog('todas')" style="margin-top: 16px;">Ver Todas as Obras</button>
       </div>
     `;
     return;
@@ -730,7 +729,7 @@ function openProductModal(productId) {
         <div class="spec-item">
           <small>Disponibilidade</small>
           <span style="color: ${isAvailable ? 'var(--sage-main)' : 'var(--rose-deep)'};">
-            <i class="fa-solid ${isAvailable ? 'fa-check' : 'fa-lock'}"></i> ${isAvailable ? 'Pronta Entrega' : 'Sob Encomenda'}
+            <i class="fa-solid ${isAvailable ? 'fa-check' : 'fa-lock'}"></i> ${isAvailable ? 'Pronta Entrega' : 'Indisponível'}
           </span>
         </div>
         <div class="spec-item">
@@ -767,11 +766,11 @@ function openProductModal(productId) {
         ` : `
           <div style="width: 100%; text-align: center;">
             <p style="font-size: 0.85rem; color: var(--rose-deep); margin-bottom: 10px; font-weight: 600;">
-              <i class="fa-solid fa-heart"></i> Esta obra original já faz parte de um acervo ou está indisponível para pronta entrega.
+              <i class="fa-solid fa-heart"></i> Esta obra original já faz parte de um acervo e não está mais disponível.
             </p>
-            <button class="btn btn-primary btn-block" onclick="closeProductModal(); location.hash='encomendas';">
-              <i class="fa-solid fa-paintbrush"></i>
-              <span>Solicitar Encomenda Semelhante</span>
+            <button class="btn btn-primary btn-block" onclick="closeProductModal()">
+              <i class="fa-solid fa-palette"></i>
+              <span>Explorar Obras Disponíveis</span>
             </button>
           </div>
         `}
@@ -807,196 +806,6 @@ function closeProductModal() {
   if (modalOverlay) {
     modalOverlay.classList.remove('open');
     document.body.style.overflow = '';
-  }
-}
-
-function updateCalcPrice() {
-  const sizeSelect = document.getElementById('sizeSelect');
-  if (!sizeSelect) return;
-
-  const selectedOption = sizeSelect.options[sizeSelect.selectedIndex];
-  const basePrice = parseFloat(selectedOption.getAttribute('data-price')) || 350;
-
-  const formatted = basePrice.toFixed(2).replace('.', ',');
-  const priceDisplay = document.getElementById('calcPriceDisplay');
-  const installmentsDisplay = document.getElementById('calcInstallmentsDisplay');
-
-  if (priceDisplay) priceDisplay.textContent = `R$ ${formatted}`;
-  if (installmentsDisplay) installmentsDisplay.innerHTML = `<i class="fa-brands fa-pix"></i> Pagamento via Pix`;
-}
-
-function previewCommissionFiles(event) {
-  const container = document.getElementById('commissionFilesPreview');
-  if (!container) return;
-  container.innerHTML = '';
-  const files = event.target.files;
-  if (!files || files.length === 0) return;
-
-  Array.from(files).slice(0, 3).forEach(file => {
-    const reader = new FileReader();
-    reader.onload = e => {
-      const img = document.createElement('img');
-      img.src = e.target.result;
-      img.style.width = '60px';
-      img.style.height = '60px';
-      img.style.objectFit = 'cover';
-      img.style.borderRadius = '6px';
-      img.style.border = '1px solid #D96F7B';
-      container.appendChild(img);
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-async function submitCommission() {
-  const nameInput = document.getElementById('clientName');
-  const emailInput = document.getElementById('clientEmail');
-  const phoneInput = document.getElementById('clientPhone');
-  const cityInput = document.getElementById('clientCity');
-
-  const name = nameInput ? nameInput.value.trim() : 'Cliente';
-  const email = emailInput ? emailInput.value.trim() : '';
-  const phone = phoneInput ? phoneInput.value.trim() : '';
-  const city = cityInput ? cityInput.value.trim() : '';
-
-  const theme = document.getElementById('themeSelect').value;
-  const sizeSelect = document.getElementById('sizeSelect');
-  const size = sizeSelect.options[sizeSelect.selectedIndex].text;
-  const notes = document.getElementById('clientNotes').value.trim();
-  const price = document.getElementById('calcPriceDisplay').textContent;
-
-  let orderId = Math.floor(1000 + Math.random() * 9000);
-  const numericPrice = parseFloat(price.replace('R$', '').replace('.', '').replace(',', '.').trim()) || 450;
-  const dateLabel = 'Hoje, ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-
-  const initialMsgs = [
-    { sender: 'cliente', text: `Olá Milena! Enviei o formulário de encomenda para "${theme}". Seguem as preferências!`, time: 'Agora' },
-    { sender: 'artista', text: `Olá ${name}! Recebi sua solicitação de encomenda com muito carinho aqui no ateliê! 🌸\n\n🔑 Chave Pix: {{PIX_KEY}}\n\n⚠️ Antes de qualquer pagamento, vamos combinar por aqui todos os detalhes, o frete pelos Correios e o valor inteiro do seu pedido! ✨`, time: 'Agora' }
-  ];
-
-  const dbPayload = {
-    id: orderId,
-    type: 'encomenda',
-    title: `Encomenda • ${theme} (${size})`,
-    customer_name: name,
-    customer_phone: phone || '(11) 99999-9999',
-    customer_email: email || 'cliente@exemplo.com',
-    customer_city: city || 'A combinar',
-    customer_state: 'BR',
-    customer_country: 'Brasil',
-    customer_address: `Cidade: ${city || 'A combinar'} • Formato: ${size}`,
-    date_label: dateLabel,
-    status: 'aguardando_orcamento',
-    status_label: 'Aguardando Orçamento',
-    status_class: 'st-orcamento',
-    dimensions: size,
-    description: `Tema: ${theme}. Formato: ${size}. Observações: "${notes || 'Nenhuma'}".`,
-    ref_images: ['assets/art/arte_alce.jpg'],
-    items: [],
-    price_art: numericPrice,
-    price_shipping: 0,
-    price_export: 0,
-    total: numericPrice,
-    payment_method: 'PIX',
-    notes: 'Solicitação de encomenda personalizada enviada pelo formulário do site.'
-  };
-
-  if (window.MihSupabaseSite) {
-    try {
-      const sbRes = await window.MihSupabaseSite.createOrder(dbPayload, initialMsgs);
-      if (sbRes && sbRes.id) {
-        orderId = Number(sbRes.id);
-        saveClientOrderToken(orderId, sbRes.client_token);
-      }
-    } catch (err) {
-      console.warn('Erro ao enviar encomenda ao Supabase:', err);
-    }
-  }
-
-  const newOrder = {
-    id: orderId,
-    type: 'encomenda',
-    typeLabel: 'Encomenda Personalizada',
-    title: dbPayload.title,
-    customer: {
-      name: dbPayload.customer_name,
-      phone: dbPayload.customer_phone,
-      email: dbPayload.customer_email,
-      city: dbPayload.customer_city,
-      state: 'BR',
-      country: 'Brasil',
-      address: dbPayload.customer_address
-    },
-    date: dateLabel,
-    createdAt: Date.now(),
-    status: 'aguardando_orcamento',
-    statusLabel: 'Aguardando Orçamento',
-    statusClass: 'st-orcamento',
-    dimensions: size,
-    description: dbPayload.description,
-    references: ['assets/art/arte_alce.jpg'],
-    items: [],
-    priceArt: numericPrice,
-    priceShipping: 0,
-    priceExport: 0,
-    total: numericPrice,
-    notes: dbPayload.notes
-  };
-
-  let orders = [];
-  try {
-    const raw = localStorage.getItem('mih_artes_orders');
-    if (raw) orders = JSON.parse(raw);
-  } catch(e) {}
-  orders.unshift(newOrder);
-  localStorage.setItem('mih_artes_orders', JSON.stringify(orders));
-
-  const offlineMsgs = initialMsgs.map(m => ({
-    ...m,
-    text: String(m.text || '').replace(/\{\{PIX_KEY\}\}/g, getAtelierPixKey())
-  }));
-  saveStoredMessages(orderId, offlineMsgs);
-
-  showToast('🌸 Solicitação enviada! Milena recebeu seu pedido no aplicativo.');
-
-  // Exibe modal elegante em vez de alert() intrusivo
-  const modalHTML = `
-    <div class="quick-view-overlay active" id="commissionSuccessOverlay" onclick="closeCommissionSuccessModal(event)" style="z-index: 9999;">
-      <div class="quick-view-modal" style="max-width: 520px; text-align: center; padding: 32px 24px;">
-        <div style="width: 60px; height: 60px; border-radius: 50%; background: #FDEEF0; color: #D96F7B; font-size: 1.8rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
-          <i class="fa-solid fa-heart"></i>
-        </div>
-        <h3 style="font-family: var(--font-serif); font-size: 1.5rem; color: #49302F; margin-bottom: 8px;">Solicitação Enviada com Carinho!</h3>
-        <p style="font-size: 0.92rem; color: #76806B; line-height: 1.6; margin-bottom: 18px;">
-          Obrigada, <strong>${name}</strong>! Recebemos seus detalhes para a pintura de <em>${theme}</em> (${size}).
-        </p>
-        <div style="background: #FDF2E5; border-radius: 12px; padding: 14px; text-align: left; font-size: 0.85rem; color: #49302F; margin-bottom: 20px;">
-          <div style="margin-bottom: 6px;"><strong>Investimento Estimado:</strong> ${price}</div>
-          <div style="margin-bottom: 6px;"><strong>Local de Entrega:</strong> ${city || 'A combinar'}</div>
-          <div><strong>Próximo Passo:</strong> Milena analisará os detalhes e entrará em contato para combinar todos os detalhes, o frete pelos Correios e o valor final diretamente no chat antes de qualquer pagamento.</div>
-        </div>
-        <button class="btn btn-primary btn-block" onclick="document.getElementById('commissionSuccessOverlay').remove()">
-          <span>Compreendido, muito obrigado! ✨</span>
-        </button>
-      </div>
-    </div>
-  `;
-
-  document.body.insertAdjacentHTML('beforeend', modalHTML);
-
-  // Limpa formulário
-  if (nameInput) nameInput.value = '';
-  if (emailInput) emailInput.value = '';
-  if (phoneInput) phoneInput.value = '';
-  if (cityInput) cityInput.value = '';
-  document.getElementById('clientNotes').value = '';
-  const previewBox = document.getElementById('commissionFilesPreview');
-  if (previewBox) previewBox.innerHTML = '';
-}
-
-function closeCommissionSuccessModal(e) {
-  if (e.target.id === 'commissionSuccessOverlay') {
-    e.target.remove();
   }
 }
 
@@ -1074,7 +883,7 @@ function updateCartUI() {
       <div class="empty-cart-msg">
         <i class="fa-solid fa-bag-shopping"></i>
         <h4 style="font-size: 1.1rem; margin-bottom: 6px;">Sua sacola está vazia</h4>
-        <p style="font-size: 0.88rem;">Encante-se com nossas pinturas disponíveis ou solicite uma encomenda exclusiva!</p>
+        <p style="font-size: 0.88rem;">Encante-se com nossas pinturas originais disponíveis na galeria!</p>
         <button class="btn btn-secondary" onclick="closeCart()" style="margin-top: 16px;">Explorar Obras</button>
       </div>
     `;
@@ -2155,7 +1964,7 @@ function lookupClientOrder(forcedOrderId) {
     id: foundReal.id,
     customer: foundReal.customer ? foundReal.customer.name : 'Cliente',
     artTitle: foundReal.title,
-    dimensions: foundReal.dimensions || 'Dimensões sob encomenda',
+    dimensions: foundReal.dimensions || 'Dimensões originais',
     status: foundReal.statusLabel || foundReal.status,
     statusCode: foundReal.status,
     statusBadgeColor: badgeColor,
