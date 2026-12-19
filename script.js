@@ -167,7 +167,7 @@ function normalizeSiteProduct(item) {
     dimensions: item.dimensions || '30 x 40 cm',
     technique: (item.technique && !/aquarela|papel\s+(?:nobre|arches|canson|algod[ãa]o)|passe-partout/i.test(item.technique))
       ? item.technique
-      : 'Acrílica em tela com pigmentos nobres',
+      : 'Acrílica em tela 100% algodão com pigmentos nobres',
     images: images,
     video: item.video || null,
     badge: (item.status === 'Indisponível' || item.status === 'Vendida') ? 'Indisponível' : 'Obra Original Disponível',
