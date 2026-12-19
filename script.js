@@ -1,5 +1,5 @@
 /**
- * MIH ARTES • ATELIÊ POR MILENA RIBEIRO
+ * MIH ARTES • ATELIÊ POR MILLENA RIBEIRO
  * Interatividades, Catálogo, Sacola & Checkout Direto com Supabase
  */
 
@@ -133,7 +133,7 @@ const DEFAULT_PRODUCTS = [
     video: null,
     badge: 'Mini Obra Exclusiva',
     status: 'Disponível',
-    description: 'Perfeito para mesas de cabeceira, aparadores ou composições com múltiplos quadros. Uma miniatura que concentra toda a expressividade e riqueza de textura do trabalho da Milena.'
+    description: 'Perfeito para mesas de cabeceira, aparadores ou composições com múltiplos quadros. Uma miniatura que concentra toda a expressividade e riqueza de textura do trabalho da Millena.'
   }
 ];
 
@@ -170,7 +170,7 @@ function normalizeSiteProduct(item) {
     video: item.video || null,
     badge: (item.status === 'Indisponível' || item.status === 'Vendida') ? 'Indisponível' : 'Obra Original Disponível',
     status: (item.status === 'Indisponível' || item.status === 'Vendida' || item.status === 'Rascunho') ? 'Indisponível' : 'Disponível',
-    description: item.description || 'Pintura autoral exclusiva criada com carinho e pigmentos finos por Milena Soares Ribeiro.'
+    description: item.description || 'Pintura autoral exclusiva criada com carinho e pigmentos finos por Millena Soares Ribeiro.'
   };
 }
 
@@ -775,7 +775,7 @@ function openProductModal(productId) {
         </div>
         <div class="spec-item">
           <small>Autoria</small>
-          <span>Milena Ribeiro</span>
+          <span>Millena Ribeiro</span>
         </div>
       </div>
 
@@ -1009,7 +1009,7 @@ function openOrderModal() {
       </div>
       <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 0.84rem; color: #8A5A2B;">
         <span><i class="fa-solid fa-box" style="margin-right: 4px;"></i> Frete (Correios):</span>
-        <strong>A combinar com a Milena no chat</strong>
+        <strong>A combinar com a Millena no chat</strong>
       </div>
       <small style="color: #2F855A; font-weight: 600; display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.78rem;">
         <i class="fa-brands fa-pix" style="color: #32BCAD; font-size: 0.95rem;"></i> A Chave Pix aparece no chat inicial para fecharmos o valor inteiro (obra + frete)
@@ -1027,7 +1027,7 @@ function closeOrderModal() {
   document.body.style.overflow = '';
 }
 
-// Chave Pix dinâmica da pintora (sincronizada via App da Milena; padrão '11111111')
+// Chave Pix dinâmica da pintora (sincronizada via App da Millena; padrão '11111111')
 const DEFAULT_ATELIER_PIX_KEY = '11111111';
 
 function getAtelierPixKey() {
@@ -1118,10 +1118,10 @@ async function submitOrder() {
     const formattedSubtotal = Number(subtotal).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
     const rpcMsgsTemplate = [
-      { sender: 'cliente', text: `Olá Milena! Acabei de realizar o pedido #{{ORDER_ID}} de ${titles} pelo site.`, time_label: 'Agora' },
+      { sender: 'cliente', text: `Olá Millena! Acabei de realizar o pedido #{{ORDER_ID}} de ${titles} pelo site.`, time_label: 'Agora' },
       {
         sender: 'artista',
-        text: `Olá ${name || 'Cliente'}! Recebi seu pedido #{{ORDER_ID}} com muito carinho aqui no ateliê! 🌸\n\n🎨 Valor da(s) Obra(s): ${formattedSubtotal}\n📦 Frete (Correios): A combinar diretamente com a Milena aqui no chat\n\n⚠️ Aviso importante: antes de fazer a transferência, vamos combinar por aqui o frete pelos Correios para fechar o valor inteiro do seu pedido (obra + frete)!\n\n🔑 Chave Pix: {{PIX_KEY}}\n\nEm breve eu te respondo por aqui com o valor total combinado. ✨`,
+        text: `Olá ${name || 'Cliente'}! Recebi seu pedido #{{ORDER_ID}} com muito carinho aqui no ateliê! 🌸\n\n🎨 Valor da(s) Obra(s): ${formattedSubtotal}\n📦 Frete (Correios): A combinar diretamente com a Millena aqui no chat\n\n⚠️ Aviso importante: antes de fazer a transferência, vamos combinar por aqui o frete pelos Correios para fechar o valor inteiro do seu pedido (obra + frete)!\n\n🔑 Chave Pix: {{PIX_KEY}}\n\nEm breve eu te respondo por aqui com o valor total combinado. ✨`,
         time_label: 'Agora'
       }
     ];
@@ -1208,10 +1208,10 @@ async function submitOrder() {
     localStorage.setItem('mih_artes_orders', JSON.stringify(orders));
 
     const finalMsgs = createdMessages || [
-      { sender: 'cliente', text: `Olá Milena! Acabei de realizar o pedido #${orderId} de ${titles} pelo site.`, time: 'Agora' },
+      { sender: 'cliente', text: `Olá Millena! Acabei de realizar o pedido #${orderId} de ${titles} pelo site.`, time: 'Agora' },
       {
         sender: 'artista',
-        text: `Olá ${name || 'Cliente'}! Recebi seu pedido #${orderId} com muito carinho aqui no ateliê! 🌸\n\n🎨 Valor da(s) Obra(s): ${formattedSubtotal}\n📦 Frete (Correios): A combinar diretamente com a Milena aqui no chat\n\n⚠️ Aviso importante: antes de fazer a transferência, vamos combinar por aqui o frete pelos Correios para fechar o valor inteiro do seu pedido (obra + frete)!\n\n🔑 Chave Pix: ${activePixKey}\n\nEm breve eu te respondo por aqui com o valor total combinado. ✨`,
+        text: `Olá ${name || 'Cliente'}! Recebi seu pedido #${orderId} com muito carinho aqui no ateliê! 🌸\n\n🎨 Valor da(s) Obra(s): ${formattedSubtotal}\n📦 Frete (Correios): A combinar diretamente com a Millena aqui no chat\n\n⚠️ Aviso importante: antes de fazer a transferência, vamos combinar por aqui o frete pelos Correios para fechar o valor inteiro do seu pedido (obra + frete)!\n\n🔑 Chave Pix: ${activePixKey}\n\nEm breve eu te respondo por aqui com o valor total combinado. ✨`,
         time: 'Agora'
       }
     ];
@@ -1295,7 +1295,7 @@ function closeSearch() {
 function submitContactForm() {
   const name = document.getElementById('contactName').value.trim();
   showToast(`Mensagem enviada com sucesso, ${name}!`);
-  alert(`Olá, ${name}!\n\nSua mensagem foi enviada diretamente para a artista Milena. Responderemos o mais breve possível no telefone/e-mail informado.\n\nMuito obrigado pelo contato com a Mih Artes!`);
+  alert(`Olá, ${name}!\n\nSua mensagem foi enviada diretamente para a artista Millena. Responderemos o mais breve possível no telefone/e-mail informado.\n\nMuito obrigado pelo contato com a Mih Artes!`);
   document.getElementById('contactForm').reset();
 }
 
@@ -1660,7 +1660,7 @@ function getStoredMessages(orderId) {
         modified = true;
         return {
           ...m,
-          text: `${greeting}\n\n🎨 Valor da(s) Obra(s): ${valorDisplay}\n📦 Frete (Correios): A combinar diretamente com a Milena aqui no chat\n\n⚠️ Aviso importante: antes de fazer a transferência, vamos combinar por aqui o frete pelos Correios para fechar o valor inteiro do seu pedido (obra + frete)!\n\n🔑 Chave Pix: ${activePixKey}\n\nEm breve eu te respondo por aqui com o valor total combinado. ✨`
+          text: `${greeting}\n\n🎨 Valor da(s) Obra(s): ${valorDisplay}\n📦 Frete (Correios): A combinar diretamente com a Millena aqui no chat\n\n⚠️ Aviso importante: antes de fazer a transferência, vamos combinar por aqui o frete pelos Correios para fechar o valor inteiro do seu pedido (obra + frete)!\n\n🔑 Chave Pix: ${activePixKey}\n\nEm breve eu te respondo por aqui com o valor total combinado. ✨`
         };
       } else {
         const syncedText = m.text.replace(/(🔑?\s*Chave Pix:\s*)([^\n]+)/g, `$1${activePixKey}`);
@@ -1698,7 +1698,7 @@ function buildSiteChatMessageHTML(m) {
     <div style="display: flex; width: 100%; justify-content: ${isClient ? 'flex-end' : 'flex-start'}; min-width: 0;">
       <div style="display: flex; flex-direction: column; align-items: ${isClient ? 'flex-end' : 'flex-start'}; max-width: 82%; min-width: 0;">
         <div style="display: inline-block; width: fit-content; max-width: 100%; min-width: 0; padding: 7px 13px; font-size: 0.83rem; line-height: 1.42; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.05); ${isClient ? 'background: #3B2726; color: #FFFFFF; border-radius: 14px 14px 3px 14px;' : 'background: #FDF5EC; color: #3B2726; border: 1px solid #EFE2D5; border-radius: 14px 14px 14px 3px;'}">${textFormatted}</div>
-        <span style="font-size: 0.65rem; color: #A4938F; margin-top: 2px; padding: 0 4px;">${isClient ? 'Você' : 'Milena (Artista)'} • ${m.time}</span>
+        <span style="font-size: 0.65rem; color: #A4938F; margin-top: 2px; padding: 0 4px;">${isClient ? 'Você' : 'Millena (Artista)'} • ${m.time}</span>
       </div>
     </div>
   `;
@@ -1870,7 +1870,7 @@ function renderMyOrdersView() {
         </div>
         <h4 style="font-family: var(--font-serif); font-size: 1.15rem; color: #3B2726; margin: 0 0 6px;">Nenhum pedido confirmado no momento</h4>
         <p style="font-size: 0.85rem; color: #76806B; max-width: 380px; margin: 0 auto 16px;">
-          Assim que você confirmar um pedido no site, ele aparecerá aqui com status de produção e chat direto com a Milena.
+          Assim que você confirmar um pedido no site, ele aparecerá aqui com status de produção e chat direto com a Millena.
         </p>
         <button class="btn btn-primary btn-sm" onclick="closeTrackOrderModal(); filterCatalog('todas'); location.href='#obras';" style="border-radius: 20px; padding: 8px 18px;">
           <i class="fa-solid fa-palette"></i> Ver Obras Disponíveis
@@ -2066,12 +2066,12 @@ function lookupClientOrder(forcedOrderId) {
       ` : ''}
     </div>
 
-    <!-- CHAT INTERNO COM A ARTISTA MILENA -->
+    <!-- CHAT INTERNO COM A ARTISTA MILLENA -->
     <div style="border: 1px solid #E2D3C4; border-radius: 12px; overflow: hidden; background: #FFFFFF;">
       <div style="background: #3B2726; color: #FFFFFF; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;">
         <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
           <div style="width: 9px; height: 9px; border-radius: 50%; background: #48BB78; box-shadow: 0 0 6px rgba(72, 187, 120, 0.6); flex-shrink: 0;"></div>
-          <strong style="font-size: 0.84rem;">Milena Soares • Chat</strong>
+          <strong style="font-size: 0.84rem;">Millena Soares • Chat</strong>
         </div>
         <span style="font-size: 0.7rem; color: #E8DCCF; opacity: 0.9;">Canal Oficial do Ateliê</span>
       </div>
@@ -2081,7 +2081,7 @@ function lookupClientOrder(forcedOrderId) {
       </div>
 
       <form onsubmit="sendClientChatMessage(event, ${order.id})" style="display: flex; gap: 8px; padding: 10px; border-top: 1px solid #EFE6DC; background: #FFFFFF; align-items: center;">
-        <input type="text" id="siteChatInput" placeholder="Mensagem para a Milena..." autocomplete="off" required style="flex: 1; min-width: 0; width: 100%; padding: 9px 12px; border-radius: 20px; border: 1px solid #D9C8B8; font-size: 0.84rem; outline: none;">
+        <input type="text" id="siteChatInput" placeholder="Mensagem para a Millena..." autocomplete="off" required style="flex: 1; min-width: 0; width: 100%; padding: 9px 12px; border-radius: 20px; border: 1px solid #D9C8B8; font-size: 0.84rem; outline: none;">
         <button type="submit" id="siteChatSendBtn" class="btn btn-primary" style="flex-shrink: 0; border-radius: 20px; padding: 9px 14px; font-size: 0.82rem; display: flex; align-items: center; gap: 6px;">
           <i class="fa-solid fa-paper-plane"></i> <span>Enviar</span>
         </button>
