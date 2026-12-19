@@ -176,11 +176,11 @@ function normalizeSiteProduct(item) {
 
 function loadProductsFromStorage() {
   const saved = localStorage.getItem('mih_artes_artworks');
-  if (saved) {
+  if (saved !== null) {
     try {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        // Filtrar apenas obras cujo status seja "Disponível". Quando estiver "Indisponível", ela some do site completamente!
+      if (Array.isArray(parsed)) {
+        // Filtrar apenas obras cujo status seja "Disponível". Se todas estiverem indisponíveis, parsed será [] e o site respeita [].
         return parsed
           .filter(item => {
             const st = (item.status || '').toLowerCase().trim();
@@ -191,6 +191,9 @@ function loadProductsFromStorage() {
     } catch(e) {
       console.error('Erro ao ler produtos do localStorage:', e);
     }
+  }
+  if (window.MihSupabaseSite) {
+    return [];
   }
   localStorage.setItem('mih_artes_artworks', JSON.stringify(DEFAULT_PRODUCTS));
   return DEFAULT_PRODUCTS
@@ -301,18 +304,25 @@ let lastFeaturedArtStorageTimestamp = localStorage.getItem('mih_artes_featured_a
 
 function getFeaturedArtworkFromStorage() {
   const featuredId = localStorage.getItem('mih_artes_featured_art_id');
+  const saved = localStorage.getItem('mih_artes_artworks');
   let allArtworks = [];
-  try {
-    const saved = localStorage.getItem('mih_artes_artworks');
-    if (saved) {
+  let hasSyncedSource = Boolean(window.MihSupabaseSite);
+
+  if (saved !== null) {
+    try {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        allArtworks = parsed;
+      if (Array.isArray(parsed)) {
+        hasSyncedSource = true;
+        allArtworks = parsed.filter(item => {
+          const st = (item.status || '').toLowerCase().trim();
+          return st === 'disponível' || st === 'disponivel' || (st !== 'indisponível' && st !== 'indisponivel' && st !== 'vendida' && st !== 'rascunho' && st !== '');
+        });
       }
-    }
-  } catch(e) {}
+    } catch(e) {}
+  }
 
   if (allArtworks.length === 0) {
+    if (hasSyncedSource) return null;
     allArtworks = DEFAULT_PRODUCTS;
   }
 
@@ -326,7 +336,7 @@ function getFeaturedArtworkFromStorage() {
   const featured = allArtworks.find(a => a.featured === true);
   if (featured) return normalizeSiteProduct(featured);
 
-  // 3. Fallback para obra oriental ou primeira da lista
+  // 3. Fallback para obra oriental ou primeira disponível da lista
   const cerejeira = allArtworks.find(a => String(a.id) === 'cerejeira-oriental' || String(a.id) === '1' || (a.title && a.title.toLowerCase().includes('cerejeira')));
   if (cerejeira) return normalizeSiteProduct(cerejeira);
 
@@ -342,7 +352,18 @@ function renderHeroFeaturedArtwork() {
   if (!card || !imgEl || !titleEl || !descEl) return;
 
   const art = getFeaturedArtworkFromStorage();
-  if (!art) return;
+  if (!art) {
+    imgEl.src = 'assets/logos/logo_principal.png';
+    imgEl.alt = 'Ateliê Mih Artes • Novas Obras em Breve';
+    titleEl.textContent = 'Novas Obras em Breve';
+    const emptyText = 'Todas as pinturas atuais estão indisponíveis ou reservadas. Em breve teremos novidades no ateliê!';
+    descEl.textContent = emptyText;
+    descEl.title = emptyText;
+    card.style.cursor = 'default';
+    card.title = 'Novas obras serão publicadas em breve';
+    card.onclick = null;
+    return;
+  }
 
   let imgSrc = art.image || (art.images && art.images[0]) || 'assets/art/arte_japonesa.jpg';
   if (imgSrc.startsWith('../')) {
@@ -360,6 +381,8 @@ function renderHeroFeaturedArtwork() {
   descEl.textContent = descText;
   descEl.title = descText;
 
+  card.style.cursor = 'pointer';
+  card.title = 'Clique para ver detalhes da obra em destaque';
   card.onclick = () => openProductModal(art.id);
 }
 
@@ -541,6 +564,10 @@ window.addEventListener('storage', (e) => {
 });
 setInterval(refreshCatalogFromStorage, 1000);
 setInterval(syncClientOrdersFromSupabase, 4000);
+setInterval(syncAtelierFromSupabase, 10000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) syncAtelierFromSupabase();
+});
 
 // =================== ESTADO DA SACOLA (CART STATE) ===================
 let cart = JSON.parse(localStorage.getItem('mih_artes_cart')) || [];
@@ -577,6 +604,16 @@ function renderCatalog(items) {
   if (!grid) return;
 
   if (items.length === 0) {
+    if (PRODUCTS.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column: 1/-1; text-align: center; padding: 56px 20px; color: var(--text-muted);">
+          <i class="fa-solid fa-paintbrush" style="font-size: 2.5rem; color: var(--rose-soft); margin-bottom: 14px; display: block;"></i>
+          <h4 style="font-size: 1.25rem; margin-bottom: 8px; color: var(--text-main);">Nenhuma obra disponível no momento</h4>
+          <p style="font-size: 0.92rem; max-width: 440px; margin: 0 auto;">Todas as pinturas atuais estão indisponíveis ou já encontraram um lar. Em breve teremos novas obras exclusivas no ateliê!</p>
+        </div>
+      `;
+      return;
+    }
     grid.innerHTML = `
       <div style="grid-column: 1/-1; text-align: center; padding: 50px 20px; color: var(--text-muted);">
         <i class="fa-solid fa-paintbrush" style="font-size: 2.5rem; color: var(--rose-soft); margin-bottom: 12px; display: block;"></i>
@@ -674,12 +711,16 @@ let activeModalProduct = null;
 function openProductModal(productId) {
   let product = PRODUCTS.find(p => String(p.id) === String(productId));
   if (!product) {
-    try {
-      const allSaved = JSON.parse(localStorage.getItem('mih_artes_artworks') || '[]');
-      const found = allSaved.find(p => String(p.id) === String(productId));
-      if (found) product = normalizeSiteProduct(found);
-    } catch(e) {}
-    if (!product) {
+    const rawSaved = localStorage.getItem('mih_artes_artworks');
+    if (rawSaved !== null) {
+      try {
+        const allSaved = JSON.parse(rawSaved);
+        if (Array.isArray(allSaved)) {
+          const found = allSaved.find(p => String(p.id) === String(productId));
+          if (found) product = normalizeSiteProduct(found);
+        }
+      } catch(e) {}
+    } else if (!window.MihSupabaseSite) {
       const defFound = DEFAULT_PRODUCTS.find(p => String(p.id) === String(productId));
       if (defFound) product = normalizeSiteProduct(defFound);
     }
