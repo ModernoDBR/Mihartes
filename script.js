@@ -12,7 +12,7 @@ const DEFAULT_PRODUCTS = [
     categoryName: 'Coleção Oriental & Japão',
     price: 420.00,
     dimensions: '30 x 40 cm',
-    technique: 'Aquarela botânica e pigmentos finos sobre papel Arches 100% algodão 300g',
+    technique: 'Acrílica em tela com pigmentos finos e acabamento de galeria',
     images: [
       'assets/art/arte_japonesa.jpg',
       'assets/art/arte_japonesa1.jpg',
@@ -22,7 +22,7 @@ const DEFAULT_PRODUCTS = [
     video: 'assets/videos/review_arte_japonesa.mp4',
     badge: 'Obra Original Única',
     status: 'Disponível',
-    description: 'Inspirada na contemplação das flores de cerejeira (sakura) e arquitetura tradicional asiática. Cada pincelada foi construída em camadas translúcidas que criam uma atmosfera de calmaria, serenidade e acolhimento para o seu lar.'
+    description: 'Inspirada na contemplação das flores de cerejeira (sakura) e arquitetura tradicional asiática. Cada pincelada foi construída em camadas suaves que criam uma atmosfera de calmaria, serenidade e acolhimento para o seu lar.'
   },
   {
     id: 'janelas-portugal',
@@ -31,7 +31,7 @@ const DEFAULT_PRODUCTS = [
     categoryName: 'Cenas Europeias & Portugal',
     price: 450.00,
     dimensions: '30 x 40 cm',
-    technique: 'Aquarela arquitetônica nostálgica sobre papel algodão prensado a frio 300g',
+    technique: 'Acrílica em tela com texturas arquitetônicas nostálgicas e acabamento fino',
     images: [
       'assets/art/arte_portugal.jpg',
       'assets/art/arte_portugal1.jpg',
@@ -50,7 +50,7 @@ const DEFAULT_PRODUCTS = [
     categoryName: 'Fauna & Natureza Silvestre',
     price: 380.00,
     dimensions: '24 x 32 cm',
-    technique: 'Aquarela expressiva e nanquim sépia sobre papel algodão nobre 300g',
+    technique: 'Acrílica em tela expressiva com contrastes profundos e acabamento artístico',
     images: [
       'assets/art/arte_alce.jpg',
       'assets/art/arte_auce_1.jpg'
@@ -68,7 +68,7 @@ const DEFAULT_PRODUCTS = [
     categoryName: 'Retratos Pet & Afeto',
     price: 320.00,
     dimensions: '21 x 30 cm (A4)',
-    technique: 'Aquarela afetiva de alto detalhe sobre papel Arches 300g',
+    technique: 'Acrílica em tela afetiva de alto detalhe e acabamento profissional',
     images: [
       'assets/art/arte_gato.jpg',
       'assets/art/arte_gato2.jpg'
@@ -86,7 +86,7 @@ const DEFAULT_PRODUCTS = [
     categoryName: 'Fauna & Natureza Oceânica',
     price: 490.00,
     dimensions: '30 x 40 cm',
-    technique: 'Aquarela de vida marinha com pigmentos ultramar e esmeralda sobre papel algodão 300g',
+    technique: 'Acrílica em tela de vida marinha com pigmentos ultramar e esmeralda',
     images: [
       'assets/art/tartaruga01.webp',
       'assets/art/tartaruga02.webp',
@@ -105,7 +105,7 @@ const DEFAULT_PRODUCTS = [
     categoryName: 'Homenagem aos Mestres & Expressão',
     price: 360.00,
     dimensions: '21 x 30 cm (A4)',
-    technique: 'Aquarela expressiva e texturas dinâmicas em tributo a Vincent van Gogh',
+    technique: 'Acrílica em tela expressiva e texturas dinâmicas em tributo a Vincent van Gogh',
     images: [
       'assets/art/vangogh estilo01.webp',
       'assets/art/vangogh estilo 02.webp'
@@ -123,7 +123,7 @@ const DEFAULT_PRODUCTS = [
     categoryName: 'Mini Telas & Pequenos Formatos',
     price: 290.00,
     dimensions: '15 x 21 cm (A5)',
-    technique: 'Aquarela botânica em camadas suaves com passe-partout artístico',
+    technique: 'Acrílica em tela botânica em camadas suaves e acabamento artístico',
     images: [
       'assets/art/quadro3.jpg',
       'assets/art/quadro 3 1.jpg',
@@ -165,7 +165,9 @@ function normalizeSiteProduct(item) {
     collection: item.collection || catName,
     price: parseFloat(item.price) || 0,
     dimensions: item.dimensions || '30 x 40 cm',
-    technique: item.technique || 'Aquarela sobre papel nobre 100% algodão 300g',
+    technique: (item.technique && !/aquarela|papel\s+(?:nobre|arches|canson|algod[ãa]o)|passe-partout/i.test(item.technique))
+      ? item.technique
+      : 'Acrílica em tela com pigmentos nobres',
     images: images,
     video: item.video || null,
     badge: (item.status === 'Indisponível' || item.status === 'Vendida') ? 'Indisponível' : 'Obra Original Disponível',
@@ -376,7 +378,7 @@ function renderHeroFeaturedArtwork() {
 
   let descText = art.description;
   if (!descText || descText.trim() === '') {
-    descText = (art.collection || art.categoryName || 'Aquarela Original') + ' • ' + (art.dimensions || 'Obra Autoral Exclusiva');
+    descText = (art.collection || art.categoryName || 'Acrílica em Tela') + ' • ' + (art.dimensions || 'Obra Autoral Exclusiva');
   }
   descEl.textContent = descText;
   descEl.title = descText;
