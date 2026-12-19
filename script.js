@@ -839,7 +839,7 @@ function switchModalMedia(type, src, btn) {
     container.innerHTML = `<img src="${src}" alt="Visualização da obra" class="modal-main-img">`;
   } else if (type === 'video') {
     container.innerHTML = `
-      <video src="${src}" controls autoplay class="modal-video-player"></video>
+      <video src="${src}" controls autoplay muted playsinline webkit-playsinline preload="metadata" class="modal-video-player"></video>
     `;
   }
 }
@@ -1521,13 +1521,29 @@ function isMobileFeedMode() {
 function playFeedVideo(video) {
   if (!video) return;
   video.muted = true;
+  video.defaultMuted = true;
   video.playsInline = true;
   video.setAttribute('muted', '');
   video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
   const playPromise = video.play();
   if (playPromise !== undefined) {
     playPromise.catch(() => {});
   }
+}
+
+function playVisibleFeedVideos(videoCards) {
+  if (!isMobileFeedMode()) return;
+  videoCards.forEach(card => {
+    const video = card.querySelector('video');
+    if (!video || video.dataset.userPaused) return;
+    const rect = card.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const visibleHeight = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+    if (rect.height > 0 && visibleHeight / rect.height >= 0.35 && video.paused) {
+      playFeedVideo(video);
+    }
+  });
 }
 
 function setupVideoHoverPlay() {
@@ -1554,6 +1570,13 @@ function setupVideoHoverPlay() {
     const video = card.querySelector('video');
     if (!video) return;
 
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+
     if (feedObserver) {
       feedObserver.observe(card);
     }
@@ -1579,20 +1602,11 @@ function setupVideoHoverPlay() {
     });
   });
 
+  // Desbloqueio automático no primeiro toque em navegadores iOS (Modo Pouca Energia / WebView)
+  document.addEventListener('touchstart', () => playVisibleFeedVideos(videoCards), { once: true, passive: true });
+
   // Se redimensionar para mobile com algum vídeo já visível na tela, inicia como feed
-  window.addEventListener('resize', () => {
-    if (!isMobileFeedMode()) return;
-    videoCards.forEach(card => {
-      const video = card.querySelector('video');
-      if (!video || video.dataset.userPaused) return;
-      const rect = card.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      const visibleHeight = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
-      if (rect.height > 0 && visibleHeight / rect.height >= 0.35) {
-        playFeedVideo(video);
-      }
-    });
-  });
+  window.addEventListener('resize', () => playVisibleFeedVideos(videoCards));
 }
 
 // =================== ACOMPANHAMENTO DE PEDIDOS & CHAT INTERNO ===================
