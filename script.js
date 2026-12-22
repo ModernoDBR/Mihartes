@@ -355,8 +355,8 @@ function renderHeroFeaturedArtwork() {
 
   const art = getFeaturedArtworkFromStorage();
   if (!art) {
-    imgEl.src = 'assets/logos/logo_principal.png';
-    imgEl.alt = 'Ateliê Mih Artes • Novas Obras em Breve';
+    imgEl.src = 'assets/logos/logo_principal.png?v=3';
+    imgEl.alt = 'Sakura Atelier • Novas Obras em Breve';
     titleEl.textContent = 'Novas Obras em Breve';
     const emptyText = 'Todas as pinturas atuais estão indisponíveis ou reservadas. Em breve teremos novidades no ateliê!';
     descEl.textContent = emptyText;
@@ -475,9 +475,9 @@ function mapDbOrderToSiteOrder(dbOrd) {
   return {
     id: Number(dbOrd.id),
     type: dbOrd.type || 'obra',
-    title: dbOrd.title || 'Pedido Mih Artes',
+    title: dbOrd.title || 'Pedido Sakura Atelier',
     customer: {
-      name: dbOrd.customer_name || 'Cliente Mih Artes',
+      name: dbOrd.customer_name || 'Cliente Sakura Atelier',
       phone: dbOrd.customer_phone || '',
       email: dbOrd.customer_email || '',
       city: dbOrd.customer_city || '',
@@ -1135,7 +1135,7 @@ async function submitOrder() {
           id: orderId,
           type: 'colecao',
           title: titles,
-          customer_name: name || 'Cliente Mih Artes',
+          customer_name: name || 'Cliente Sakura Atelier',
           customer_phone: phone || '(11) 99999-9999',
           customer_email: email || 'cliente@exemplo.com',
           customer_city: city,
@@ -1176,7 +1176,7 @@ async function submitOrder() {
       typeLabel: 'Obra do Catálogo (Site)',
       title: titles,
       customer: {
-        name: name || 'Cliente Mih Artes',
+        name: name || 'Cliente Sakura Atelier',
         phone: phone || '(11) 99999-9999',
         email: email || 'cliente@exemplo.com',
         city: city,
@@ -1297,7 +1297,7 @@ function closeSearch() {
 function submitContactForm() {
   const name = document.getElementById('contactName').value.trim();
   showToast(`Mensagem enviada com sucesso, ${name}!`);
-  alert(`Olá, ${name}!\n\nSua mensagem foi enviada diretamente para a artista Millena. Responderemos o mais breve possível no telefone/e-mail informado.\n\nMuito obrigado pelo contato com a Mih Artes!`);
+  alert(`Olá, ${name}!\n\nSua mensagem foi enviada diretamente para a artista Millena. Responderemos o mais breve possível no telefone/e-mail informado.\n\nMuito obrigado pelo contato com o Sakura Atelier!`);
   document.getElementById('contactForm').reset();
 }
 
